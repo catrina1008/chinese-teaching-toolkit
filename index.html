@@ -2,80 +2,137 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>華語 AI 備課小幫手</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f0ff;
-            padding: 30px;
-            text-align: center;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語 AI 備課小幫手</title>
 
-        .container {
-            max-width: 600px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-        }
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f0ff;
+    padding: 20px;
+    color: #444;
+}
 
-        h1 {
-            color: #7355a5;
-        }
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px #ddd;
+}
 
-        textarea {
-            width: 90%;
-            height: 100px;
-            padding: 10px;
-            margin: 15px 0;
-        }
+h1 {
+    text-align: center;
+    color: #7355a5;
+}
 
-        button {
-            background: #8064b5;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+h2 {
+    color: #8064b5;
+}
 
-        #result {
-            margin-top: 20px;
-            color: #444;
-        }
-    </style>
+input, select {
+    width: 95%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+button {
+    background: #8064b5;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #62478f;
+}
+
+.result {
+    background: #f8f5ff;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+</style>
 </head>
 
 <body>
-    <div class="container">
-        <h1>華語 AI 備課小幫手</h1>
-        <p>輸入華語生詞，開始製作教學內容！</p>
 
-        <textarea id="word" placeholder="請輸入華語生詞，例如：圖書館"></textarea>
+<div class="container">
 
-        <br>
+<h1>華語 AI 備課小幫手</h1>
 
-        <button onclick="generate()">產生教學內容</button>
+<p style="text-align:center;">
+幫助華語教師快速準備生詞教學內容
+</p>
 
-        <div id="result"></div>
-    </div>
+<hr>
 
-    <script>
-        function generate() {
-            let word = document.getElementById("word").value;
+<h2>一、生詞教學產生器</h2>
 
-            if (word.trim() === "") {
-                alert("請先輸入生詞！");
-                return;
-            }
+<label>請輸入華語生詞：</label>
+<input type="text" id="word" placeholder="例如：圖書館">
 
-            document.getElementById("result").innerHTML =
-                "<h3>教學內容</h3>" +
-                "<p>生詞：" + word + "</p>" +
-                "<p>例句：我今天要去" + word + "。</p>";
-        }
-    </script>
+<label>選擇學生程度：</label>
+<select id="level">
+    <option value="初級">初級</option>
+    <option value="中級">中級</option>
+    <option value="高級">高級</option>
+</select>
+
+<button onclick="generate()">產生教學內容</button>
+
+<div id="result" class="result">
+    教學內容會顯示在這裡。
+</div>
+
+</div>
+
+<script>
+
+function generate() {
+
+    let word = document.getElementById("word").value.trim();
+    let level = document.getElementById("level").value;
+
+    if (word === "") {
+        alert("請先輸入生詞！");
+        return;
+    }
+
+    let example = "";
+
+    if (level === "初級") {
+        example = "我今天要去" + word + "。";
+    } 
+    else if (level === "中級") {
+        example = "因為我需要" + word + "，所以今天特別安排了時間。";
+    } 
+    else {
+        example = "透過" + word + "，我們可以進一步了解生活與文化之間的關係。";
+    }
+
+    document.getElementById("result").innerHTML = `
+        <h2>教學結果</h2>
+        <p><strong>生詞：</strong>${word}</p>
+        <p><strong>學生程度：</strong>${level}</p>
+        <p><strong>詞性：</strong>請教師確認</p>
+        <p><strong>注音：</strong>請教師確認</p>
+        <p><strong>英文翻譯：</strong>請教師確認</p>
+        <p><strong>例句：</strong>${example}</p>
+    `;
+
+}
+
+</script>
+
 </body>
 </html>
