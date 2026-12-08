@@ -96,6 +96,41 @@ button:hover {
 
 </div>
 
+function generateGrammar() {
+
+    let grammar = document.getElementById("grammar").value.trim();
+    let level = document.getElementById("grammarLevel").value;
+
+    if (grammar === "") {
+        alert("請先輸入語法點！");
+        return;
+    }
+
+    let explanation = "";
+    let example = "";
+
+    if (grammar.includes("因為")) {
+        explanation = "用來說明事情發生的原因和結果。";
+        example = "因為今天下雨，所以我帶了雨傘。";
+    } 
+    else if (grammar.includes("雖然")) {
+        explanation = "用來表示前後兩件事情有轉折關係。";
+        example = "雖然今天很忙，但是我還是去上課。";
+    } 
+    else {
+        explanation = "請教師根據語法點補充教學說明。";
+        example = "請教師自行設計符合學生程度的例句。";
+    }
+
+    document.getElementById("grammarResult").innerHTML = `
+        <h2>語法教學結果</h2>
+        <p><strong>語法點：</strong>${grammar}</p>
+        <p><strong>學生程度：</strong>${level}</p>
+        <p><strong>語法說明：</strong>${explanation}</p>
+        <p><strong>例句：</strong>${example}</p>
+    `;
+}
+
 <script>
 
 function generate() {
