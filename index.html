@@ -131,6 +131,52 @@ function generateGrammar() {
     `;
 }
 
+function generateQuiz() {
+
+    let word = document.getElementById("quizWord").value.trim();
+    let type = document.getElementById("quizType").value;
+
+    if (word === "") {
+        alert("請先輸入生詞！");
+        return;
+    }
+
+    let question = "";
+
+    if (type === "選擇題") {
+        question = `
+            <p>以下哪個句子正確使用「${word}」？</p>
+            <p>A. 我今天去了${word}。</p>
+            <p>B. 我今天吃了${word}。</p>
+            <p>C. 我今天喝了${word}。</p>
+            <p>教師可依照生詞調整選項。</p>
+        `;
+    }
+
+    else if (type === "填空題") {
+        question = `
+            <p>請填入適當的生詞：</p>
+            <p>我每天都會去＿＿＿＿學習。</p>
+            <p>提示：${word}</p>
+            <p>參考答案：${word}</p>
+        `;
+    }
+
+    else {
+        question = `
+            <p>請使用「${word}」造一個完整的句子。</p>
+            <p>參考：我今天要去${word}。</p>
+        `;
+    }
+
+    document.getElementById("quizResult").innerHTML = `
+        <h2>練習題結果</h2>
+        <p><strong>練習生詞：</strong>${word}</p>
+        <p><strong>題目類型：</strong>${type}</p>
+        ${question}
+    `;
+}
+
 <script>
 
 function generate() {
