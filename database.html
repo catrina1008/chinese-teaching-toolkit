@@ -13,39 +13,156 @@
 
 body {
   margin: 0;
-  font-family: "Microsoft JhengHei", sans-serif;
-  background: #f7f2ff;
-  color: #413653;
+  font-family: "Microsoft JhengHei", Arial, sans-serif;
+  background: #f8f5fc;
+  color: #443b55;
 }
 
-header {
-  background: linear-gradient(135deg, #9b83c8, #c5a9e8);
-  color: white;
-  text-align: center;
-  padding: 35px 15px;
+/* 專屬封面 */
+.hero {
+  background:
+    radial-gradient(circle at 85% 15%, #fff0f8, transparent 28%),
+    linear-gradient(125deg, #e8dcfa, #d9c8f2 55%, #f7e7f4);
+  padding: 45px 7%;
+  overflow: hidden;
 }
 
-header h1 {
-  margin: 0 0 10px;
-  font-size: 27px;
+.hero-inner {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 25px;
 }
 
-header p {
-  margin: 0;
+.hero-label {
+  display: inline-block;
+  background: #ffffffbd;
+  color: #805fa8;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
 }
 
+.hero h1 {
+  font-size: 34px;
+  line-height: 1.4;
+  color: #4d3969;
+  margin: 0 0 14px;
+}
+
+.hero p {
+  color: #6d5a80;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.hero-tags span {
+  background: #ffffffc9;
+  color: #7655a5;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+/* 封面視覺 */
+.hero-picture {
+  height: 230px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-card {
+  width: 175px;
+  height: 155px;
+  background: linear-gradient(145deg, #fff, #f8eafb);
+  border-radius: 25px;
+  box-shadow: 0 18px 35px #7655a52b;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transform: rotate(-5deg);
+}
+
+.main-card strong {
+  font-size: 25px;
+  color: #7655a5;
+}
+
+.main-card small {
+  color: #8f78a9;
+  margin-top: 8px;
+}
+
+.main-icon {
+  font-size: 55px;
+  margin-bottom: 5px;
+}
+
+.float-card {
+  position: absolute;
+  background: white;
+  padding: 13px 15px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px #7655a52b;
+  font-size: 23px;
+}
+
+.float-card small {
+  display: block;
+  font-size: 11px;
+  color: #8665b5;
+  margin-top: 4px;
+}
+
+.float-one {
+  left: 0;
+  top: 12px;
+}
+
+.float-two {
+  right: 0;
+  bottom: 12px;
+}
+
+/* 主要內容 */
 main {
   width: 90%;
   max-width: 950px;
-  margin: 28px auto;
+  margin: 30px auto;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #7655a5;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back:hover {
+  text-decoration: underline;
 }
 
 .panel {
   background: white;
-  padding: 25px;
-  border-radius: 16px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 15px #6b53851a;
+  padding: 27px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 20px #6b538512;
 }
 
 h2 {
@@ -53,19 +170,32 @@ h2 {
   margin-top: 0;
 }
 
+.description, .note {
+  color: #81758e;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
 label {
   display: block;
-  margin: 15px 0 7px;
+  margin: 17px 0 7px;
   font-weight: bold;
 }
 
 input, textarea, select {
   width: 100%;
   padding: 11px;
-  border: 1px solid #d8cce9;
-  border-radius: 9px;
+  border: 1px solid #ded2ed;
+  border-radius: 10px;
   font-size: 15px;
   font-family: inherit;
+  background: #fdfcff;
+  color: #443b55;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid #c8afe8;
+  border-color: #a88acc;
 }
 
 textarea {
@@ -75,50 +205,46 @@ textarea {
 
 button {
   border: none;
-  border-radius: 9px;
+  border-radius: 10px;
   padding: 12px 20px;
-  margin-top: 15px;
-  background: #8665b5;
+  margin-top: 17px;
+  background: #8968b6;
   color: white;
   font-size: 15px;
   cursor: pointer;
+  transition: 0.2s;
 }
 
 button:hover {
   background: #6e4d9c;
+  transform: translateY(-1px);
 }
 
 .secondary {
-  background: #a99ab9;
+  background: #aaa0b7;
   margin-left: 8px;
 }
 
-.back {
-  display: inline-block;
-  color: #7655a5;
-  text-decoration: none;
-  margin-bottom: 18px;
-}
-
-.note {
-  color: #796d88;
-  font-size: 14px;
-  line-height: 1.7;
+.secondary:hover {
+  background: #877b96;
 }
 
 .link-card {
   display: block;
-  padding: 15px;
-  margin-top: 12px;
+  padding: 17px;
+  margin-top: 13px;
   background: #f7f2ff;
-  border-radius: 10px;
+  border: 1px solid #e9def5;
+  border-radius: 12px;
   color: #7655a5;
   text-decoration: none;
-  line-height: 1.7;
+  line-height: 1.8;
+  transition: 0.2s;
 }
 
 .link-card:hover {
   background: #eee5fa;
+  transform: translateY(-2px);
 }
 
 .summary {
@@ -130,15 +256,16 @@ button:hover {
 
 .number-card {
   background: #f7f2ff;
-  padding: 15px;
-  border-radius: 10px;
+  padding: 17px;
+  border-radius: 12px;
   text-align: center;
+  color: #7655a5;
 }
 
 .number-card strong {
   display: block;
-  font-size: 25px;
-  color: #7655a5;
+  font-size: 28px;
+  margin: 7px 0;
 }
 
 .result-list {
@@ -175,18 +302,32 @@ td select, td input {
   min-width: 120px;
 }
 
-.small-button {
-  padding: 8px 12px;
-  margin: 0;
+footer {
+  text-align: center;
+  color: #9488a1;
+  padding: 20px;
   font-size: 13px;
 }
 
-@media (max-width: 600px) {
-  .summary {
+@media(max-width: 650px) {
+  .hero-inner {
     grid-template-columns: 1fr;
   }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .hero-picture {
+    height: 190px;
+  }
+
   .panel {
-    padding: 18px;
+    padding: 20px;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
   }
 }
 </style>
@@ -194,17 +335,61 @@ td select, td input {
 
 <body>
 
-<header>
-  <h1>教材比對與分級查詢工具</h1>
-  <p>比較教材生詞，整理詞彙差異與程度</p>
-</header>
+<!-- 封面 -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <div>
+      <span class="hero-label">CHINESE TEXTBOOK COMPARISON</span>
+
+      <h1>教材比對<br>與分級查詢工具</h1>
+
+      <p>
+        整理不同華語教材的生詞，
+        比較共同詞語與差異，
+        並協助教師記錄詞語分級。
+      </p>
+
+      <div class="hero-tags">
+        <span>📚 教材比較</span>
+        <span>🔎 詞語查詢</span>
+        <span>📊 分級整理</span>
+      </div>
+    </div>
+
+    <div class="hero-picture">
+
+      <div class="float-card float-one">
+        📖
+        <small>Textbook A</small>
+      </div>
+
+      <div class="main-card">
+        <div class="main-icon">🔍</div>
+        <strong>教材比較</strong>
+        <small>Vocabulary Check</small>
+      </div>
+
+      <div class="float-card float-two">
+        📋
+        <small>Textbook B</small>
+      </div>
+
+    </div>
+
+  </div>
+</section>
 
 <main>
 
-<a class="back" href="index.html">← 回到首頁</a>
+<a class="back" href="index.html">← 回到工具首頁</a>
 
 <section class="panel">
   <h2>一、輸入教材資料</h2>
+
+  <p class="description">
+    輸入兩份教材的生詞，系統會自動比較相同與不同的詞語。
+  </p>
 
   <label for="nameA">教材 A 名稱</label>
   <input id="nameA" placeholder="例如：當代中文第一冊">
@@ -223,7 +408,7 @@ td select, td input {
   </p>
 
   <button type="button" onclick="compareWords()">
-    開始比對教材
+    ✨ 開始比對教材
   </button>
 
   <button type="button" class="secondary" onclick="clearAll()">
@@ -247,7 +432,7 @@ td select, td input {
   <h2>三、生詞程度整理</h2>
 
   <p class="note">
-    你可以先到國教院官方網站查詢生詞等級，
+    先到國教院官方網站查詢生詞等級，
     再回到這裡選擇程度並填寫備註。
   </p>
 
@@ -270,7 +455,7 @@ td select, td input {
   </div>
 
   <button type="button" onclick="downloadCSV()">
-    下載比對結果
+    📥 下載比對結果
   </button>
 
   <button type="button" class="secondary" onclick="copySummary()">
@@ -282,42 +467,44 @@ td select, td input {
   <h2>四、國教院官方查詢資源</h2>
 
   <p class="note">
-    以下連結可以查詢正式的華語詞語分級資料，
-    請以官方網站顯示的結果為準。
+    以下連結提供華語詞語分級及詞表參考資源。
+    請以官方網站實際顯示的資料為準。
   </p>
 
   <a class="link-card"
      href="https://coct.naer.edu.tw/word.jsp"
      target="_blank" rel="noopener">
-    <strong>國教院：詞語分級標準檢索系統</strong><br>
+    <strong>🔎 國教院：詞語分級標準檢索系統</strong><br>
     查詢生詞的等級、注音、拼音及相關資訊。
   </a>
 
   <a class="link-card"
      href="https://coct.naer.edu.tw/page.jsp?ID=41"
      target="_blank" rel="noopener">
-    <strong>國教院：詞表與文件下載</strong><br>
+    <strong>📚 國教院：詞表與文件下載</strong><br>
     查看 TBCL 華語文詞表及相關參考資料。
   </a>
 
   <a class="link-card"
      href="https://coct.naer.edu.tw/"
      target="_blank" rel="noopener">
-    <strong>國教院華語文語料庫首頁</strong><br>
+    <strong>🌐 國教院華語文語料庫首頁</strong><br>
     查看其他華語文教材及教學資源。
   </a>
 </section>
 
 <section class="panel">
   <h2>五、使用說明</h2>
-  <p class="note">
-    1. 輸入兩份教材的生詞。<br>
-    2. 按下「開始比對教材」。<br>
-    3. 查看兩份教材的共同詞語和不同詞語。<br>
-    4. 前往國教院網站查詢生詞程度。<br>
-    5. 回到本工具填寫分級與備註。<br>
-    6. 下載比對結果，保存教材分析資料。
+
+  <p class="description">
+    ① 輸入兩份教材的生詞。<br>
+    ② 按下「開始比對教材」。<br>
+    ③ 查看兩份教材的共同詞語和不同詞語。<br>
+    ④ 前往國教院網站查詢生詞程度。<br>
+    ⑤ 回到本工具填寫分級與備註。<br>
+    ⑥ 下載比對結果，保存教材分析資料。
   </p>
+
   <p class="note">
     注意：本工具負責比較使用者輸入的詞語，
     並提供官方分級查詢入口。分級資料需要自行查證與填寫，
@@ -326,6 +513,10 @@ td select, td input {
 </section>
 
 </main>
+
+<footer>
+  Chinese Teaching Toolkit ｜ 華語教學輔助工具
+</footer>
 
 <script>
 
@@ -377,25 +568,36 @@ function compareWords() {
     note: ""
   }));
 
-  document.getElementById("summary").innerHTML = `
-    <div class="summary">
-      <div class="number-card">
-        ${nameA}
-        <strong>${wordsA.length}</strong>
-        <span>個不重複生詞</span>
-      </div>
-      <div class="number-card">
-        ${nameB}
-        <strong>${wordsB.length}</strong>
-        <span>個不重複生詞</span>
-      </div>
-      <div class="number-card">
-        共同生詞
-        <strong>${common.length}</strong>
-        <span>個</span>
-      </div>
-    </div>
-  `;
+  const summary = document.getElementById("summary");
+  summary.replaceChildren();
+
+  const grid = document.createElement("div");
+  grid.className = "summary";
+
+  const cards = [
+    { name: nameA, count: wordsA.length },
+    { name: nameB, count: wordsB.length },
+    { name: "共同生詞", count: common.length }
+  ];
+
+  cards.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "number-card";
+
+    const name = document.createElement("div");
+    name.textContent = item.name;
+
+    const number = document.createElement("strong");
+    number.textContent = item.count;
+
+    const label = document.createElement("span");
+    label.textContent = "個不重複生詞";
+
+    card.append(name, number, label);
+    grid.appendChild(card);
+  });
+
+  summary.appendChild(grid);
 
   document.getElementById("resultA").textContent =
     `只出現在 ${nameA} 的生詞：` +
@@ -417,7 +619,6 @@ function compareWords() {
     `共同生詞：${common.join("、") || "無"}\n` +
     `只出現在 ${nameA}：${onlyA.join("、") || "無"}\n` +
     `只出現在 ${nameB}：${onlyB.join("、") || "無"}`;
-
 }
 
 function renderTable() {
@@ -477,13 +678,8 @@ function renderTable() {
 
     noteCell.appendChild(noteInput);
 
-    tr.appendChild(wordCell);
-    tr.appendChild(sourceCell);
-    tr.appendChild(gradeCell);
-    tr.appendChild(noteCell);
-
+    tr.append(wordCell, sourceCell, gradeCell, noteCell);
     tbody.appendChild(tr);
-
   });
 }
 
@@ -542,14 +738,15 @@ function copySummary() {
 }
 
 function fallbackCopy(text) {
+
   const box = document.createElement("textarea");
   box.value = text;
   document.body.appendChild(box);
   box.select();
 
   try {
-    document.execCommand("copy");
-    alert("比對摘要已複製！");
+    const success = document.execCommand("copy");
+    alert(success ? "比對摘要已複製！" : "複製失敗，請手動選取文字。");
   } catch (error) {
     alert("複製失敗，請手動選取文字。");
   }
