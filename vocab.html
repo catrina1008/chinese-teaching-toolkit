@@ -5,299 +5,545 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>生詞簡報提示詞生成器</title>
+
 <style>
-* { box-sizing: border-box; }
-body {
-    margin: 0;
-    font-family: "Microsoft JhengHei", Arial, sans-serif;
-    background: #f7f5fc;
-    color: #443b55;
-}
-header {
-    background: white;
-    padding: 18px 7%;
-    box-shadow: 0 2px 12px #ddd5ed;
-}
-header a {
-    color: #7656a8;
-    text-decoration: none;
-    font-weight: bold;
-}
-main {
-    max-width: 850px;
-    margin: 35px auto;
-    padding: 0 20px;
-}
-.panel {
-    background: white;
-    padding: 28px;
-    border-radius: 18px;
-    box-shadow: 0 3px 14px #e8e1f1;
-}
-h1, h2 { color: #7656a8; }
-label {
-    display: block;
-    margin-top: 16px;
-    font-weight: bold;
-}
-input, select, textarea {
-    width: 100%;
-    padding: 13px;
-    margin-top: 8px;
-    border: 1px solid #d8cee8;
-    border-radius: 9px;
-    font-size: 15px;
-}
-button {
-    border: none;
-    border-radius: 9px;
-    padding: 12px 20px;
-    margin-top: 18px;
-    background: #8064b5;
-    color: white;
-    cursor: pointer;
-    font-size: 15px;
-}
-button:hover { background: #67469c; }
-.result {
-    background: #f8f5ff;
-    padding: 20px;
-    border-radius: 12px;
-    margin-top: 20px;
-    line-height: 1.9;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-.note {
-    color: #776b89;
-    line-height: 1.8;
+* {
+  box-sizing: border-box;
 }
 
-/* ===== 專屬封面設計 ===== */
-.tool-cover {
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", Arial, sans-serif;
+  background: #f8f5fc;
+  color: #443b55;
+}
+
+/* 封面 */
+.hero {
   background:
-    radial-gradient(circle at 85% 20%, #fce8fa 0, transparent 30%),
-    linear-gradient(120deg, #e9ddfa, #d8c8f1 55%, #f8e6f3);
-  padding: 42px 24px;
-  color: #49375f;
+    radial-gradient(circle at 85% 15%, #fff0f8, transparent 28%),
+    linear-gradient(125deg, #e8dcfa, #d9c8f2 55%, #f7e7f4);
+  padding: 45px 7%;
   overflow: hidden;
 }
 
-.cover-inner {
-  max-width: 1000px;
+.hero-inner {
+  max-width: 1050px;
   margin: auto;
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   align-items: center;
-  gap: 28px;
-  text-align: left;
+  gap: 25px;
 }
 
-.cover-kicker {
+.hero-label {
   display: inline-block;
-  background: #ffffffa6;
-  border: 1px solid #ffffff;
+  background: #ffffffbd;
+  color: #805fa8;
+  padding: 8px 15px;
   border-radius: 30px;
-  padding: 7px 14px;
   font-size: 12px;
   letter-spacing: 1px;
-  color: #785a9e;
   margin-bottom: 15px;
 }
 
-.tool-cover h1 {
-  font-size: 32px;
+.hero h1 {
+  font-size: 34px;
   line-height: 1.4;
-  margin: 0 0 12px;
-  color: #49375f;
+  color: #4d3969;
+  margin: 0 0 14px;
 }
 
-.tool-cover p {
+.hero p {
+  color: #6d5a80;
   font-size: 16px;
   line-height: 1.8;
-  margin: 0;
-  color: #665575;
 }
 
-.cover-tags {
+.hero-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
   margin-top: 20px;
 }
 
-.cover-tags span {
-  background: #ffffffb8;
+.hero-tags span {
+  background: #ffffffc9;
   color: #7655a5;
+  padding: 8px 13px;
   border-radius: 20px;
-  padding: 7px 13px;
   font-size: 13px;
 }
 
-.cover-visual {
-  min-height: 190px;
+.hero-picture {
+  height: 230px;
   position: relative;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
 }
 
-.cover-book {
-  width: 155px;
-  height: 145px;
-  border-radius: 25px;
-  background: linear-gradient(145deg, #fff, #f9eafa);
-  box-shadow: 0 15px 30px #8062a52b;
-  display: grid;
-  place-items: center;
-  font-size: 72px;
-  transform: rotate(-7deg);
+.book {
+  width: 165px;
+  height: 155px;
+  background: linear-gradient(145deg, #fff, #f8eafb);
+  border-radius: 28px;
+  box-shadow: 0 18px 35px #7655a52b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 78px;
+  transform: rotate(-6deg);
 }
 
-.cover-float {
+.float-card {
   position: absolute;
-  background: #ffffffed;
+  background: white;
+  padding: 13px 15px;
   border-radius: 15px;
-  padding: 12px 15px;
-  box-shadow: 0 8px 18px #8062a520;
-  font-size: 22px;
+  box-shadow: 0 8px 20px #7655a52b;
+  font-size: 23px;
 }
 
-.cover-float small {
+.float-card small {
   display: block;
   font-size: 11px;
-  color: #785a9e;
-  margin-top: 3px;
+  color: #8665b5;
+  margin-top: 4px;
 }
 
-.cover-float-left {
+.float-one {
   left: 0;
-  top: 10px;
+  top: 12px;
 }
 
-.cover-float-right {
+.float-two {
   right: 0;
-  bottom: 10px;
+  bottom: 12px;
 }
 
-@media (max-width: 650px) {
-  .cover-inner {
+/* 主要內容 */
+main {
+  width: 90%;
+  max-width: 850px;
+  margin: 30px auto;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #7655a5;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.panel {
+  background: white;
+  padding: 27px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 20px #6b538512;
+}
+
+h2 {
+  color: #7655a5;
+  margin-top: 0;
+}
+
+.description {
+  color: #81758e;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+label {
+  display: block;
+  margin: 17px 0 7px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ded2ed;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fdfcff;
+  color: #443b55;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #c8afe8;
+  border-color: #a88acc;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin-top: 17px;
+  background: #8968b6;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #6e4d9c;
+  transform: translateY(-1px);
+}
+
+.secondary {
+  background: #aaa0b7;
+  margin-left: 8px;
+}
+
+.secondary:hover {
+  background: #877b96;
+}
+
+#result {
+  min-height: 350px;
+  line-height: 1.8;
+  background: #fcfaff;
+}
+
+footer {
+  text-align: center;
+  color: #9488a1;
+  padding: 20px;
+  font-size: 13px;
+}
+
+@media(max-width: 650px) {
+  .hero-inner {
     grid-template-columns: 1fr;
   }
 
-  .tool-cover h1 {
-    font-size: 25px;
+  .hero h1 {
+    font-size: 26px;
   }
 
-  .cover-visual {
-    min-height: 165px;
+  .hero-picture {
+    height: 190px;
+  }
+
+  .panel {
+    padding: 20px;
   }
 }
 </style>
 </head>
+
 <body>
 
-<header>
-    <a href="index.html">← 返回華語 AI 備課小幫手首頁</a>
-</header>
+<!-- 封面區 -->
+<section class="hero">
+  <div class="hero-inner">
 
-<main>
-<div class="panel">
-    <h1>📚 生詞簡報提示詞生成器</h1>
-    <p class="note">
-        輸入生詞資料，自動整理成適合華語教師使用的簡報製作提示詞。
-    </p>
+    <div>
+      <span class="hero-label">CHINESE TEACHING TOOL</span>
 
-    <label>華語生詞</label>
-    <input id="word" placeholder="例如：圖書館">
+      <h1>生詞簡報<br>提示詞生成器</h1>
 
-    <label>學生程度</label>
-    <select id="level">
-        <option>初級</option>
-        <option>中級</option>
-        <option>高級</option>
-    </select>
+      <p>
+        讓華語教師快速整理生詞教學資料，
+        自動產生簡報製作提示詞。
+        讓備課更清楚、更有效率！
+      </p>
 
-    <label>注音</label>
-    <input id="zhuyin" placeholder="例如：ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ">
-
-    <label>詞性</label>
-    <select id="part">
-        <option>名詞</option>
-        <option>動詞</option>
-        <option>形容詞</option>
-        <option>副詞</option>
-        <option>其他</option>
-    </select>
-
-    <label>英文翻譯</label>
-    <input id="translation" placeholder="例如：Library">
-
-    <label>希望使用的生活情境</label>
-    <input id="context" placeholder="例如：學生在圖書館借書">
-
-    <button onclick="generatePrompt()">產生簡報提示詞</button>
-
-    <div id="result" class="result">
-        產生的簡報提示詞會顯示在這裡。
+      <div class="hero-tags">
+        <span>📖 生詞整理</span>
+        <span>✏️ 例句設計</span>
+        <span>✨ 簡報提示詞</span>
+      </div>
     </div>
 
-    <button onclick="copyPrompt()">複製提示詞</button>
-</div>
+    <div class="hero-picture">
+      <div class="float-card float-one">
+        📝
+        <small>Vocabulary</small>
+      </div>
+
+      <div class="book">📚</div>
+
+      <div class="float-card float-two">
+        💜
+        <small>Learn Chinese</small>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<main>
+
+  <a class="back" href="index.html">← 回到工具首頁</a>
+
+  <!-- 輸入區 -->
+  <section class="panel">
+
+    <h2>一、輸入生詞資料</h2>
+
+    <p class="description">
+      填寫以下資料，系統會幫你整理成五張投影片的簡報製作提示詞。
+    </p>
+
+    <label for="word">生詞名稱 *</label>
+    <input
+      id="word"
+      type="text"
+      placeholder="例如：旅行"
+    >
+
+    <label for="level">學習者程度</label>
+    <select id="level">
+      <option value="初級">初級</option>
+      <option value="中級">中級</option>
+      <option value="高級">高級</option>
+    </select>
+
+    <label for="zhuyin">注音</label>
+    <input
+      id="zhuyin"
+      type="text"
+      placeholder="例如：ㄌㄩˇ ㄒㄧㄥˊ"
+    >
+
+    <label for="part">詞性</label>
+    <select id="part">
+      <option value="名詞">名詞</option>
+      <option value="動詞">動詞</option>
+      <option value="形容詞">形容詞</option>
+      <option value="副詞">副詞</option>
+      <option value="其他">其他</option>
+    </select>
+
+    <label for="meaning">生詞意思 *</label>
+    <textarea
+      id="meaning"
+      placeholder="例如：到其他地方觀光或遊玩。"
+    ></textarea>
+
+    <label for="translation">英文翻譯（選填）</label>
+    <input
+      id="translation"
+      type="text"
+      placeholder="例如：Travel"
+    >
+
+    <label for="example">例句 *</label>
+    <textarea
+      id="example"
+      placeholder="例如：暑假我要和家人去日本旅行。"
+    ></textarea>
+
+    <button type="button" onclick="generatePrompt()">
+      ✨ 產生簡報提示詞
+    </button>
+
+    <button
+      type="button"
+      class="secondary"
+      onclick="clearForm()"
+    >
+      清除內容
+    </button>
+
+  </section>
+
+  <!-- 結果區 -->
+  <section class="panel">
+
+    <h2>二、生成的簡報提示詞</h2>
+
+    <p class="description">
+      產生完成後，可以複製下方內容，再交給 AI 協助製作簡報。
+    </p>
+
+    <textarea
+      id="result"
+      readonly
+      placeholder="生成的簡報提示詞會顯示在這裡……"
+    ></textarea>
+
+    <button type="button" onclick="copyPrompt()">
+      📋 複製提示詞
+    </button>
+
+  </section>
+
+  <section class="panel">
+    <h2>三、使用說明</h2>
+
+    <p class="description">
+      ① 輸入生詞名稱、意思和例句。<br>
+      ② 選擇學習者程度並填寫其他資料。<br>
+      ③ 按下「產生簡報提示詞」。<br>
+      ④ 複製提示詞，交給 AI 協助製作簡報。
+    </p>
+
+    <p class="description">
+      注意：本工具會產生簡報製作提示詞，
+      不會直接生成 PowerPoint 檔案，也尚未連接真正的 AI 模型。
+    </p>
+  </section>
+
 </main>
 
+<footer>
+  Chinese Teaching Toolkit ｜ 華語教學輔助工具
+</footer>
+
 <script>
-let currentPrompt = "";
 
 function generatePrompt() {
-    const word = document.getElementById("word").value.trim();
-    const level = document.getElementById("level").value;
-    const zhuyin = document.getElementById("zhuyin").value.trim();
-    const part = document.getElementById("part").value;
-    const translation = document.getElementById("translation").value.trim();
-    const context = document.getElementById("context").value.trim();
 
-    if (!word) {
-        alert("請先輸入華語生詞！");
-        return;
-    }
+  const word =
+    document.getElementById("word").value.trim();
 
-    currentPrompt =
-`請幫我製作一份華語生詞教學簡報。
+  const level =
+    document.getElementById("level").value;
 
-【教學資料】
+  const zhuyin =
+    document.getElementById("zhuyin").value.trim();
+
+  const part =
+    document.getElementById("part").value;
+
+  const meaning =
+    document.getElementById("meaning").value.trim();
+
+  const translation =
+    document.getElementById("translation").value.trim();
+
+  const example =
+    document.getElementById("example").value.trim();
+
+  if (!word || !meaning || !example) {
+    alert("請至少填寫生詞名稱、生詞意思和例句！");
+    return;
+  }
+
+  const prompt = `你是一位專業的華語教師，請協助我設計一份生詞教學簡報。
+
+【一、基本資料】
 生詞：${word}
-學生程度：${level}
-注音：${zhuyin || "請補充"}
+學習者程度：${level}
+注音：${zhuyin || "請協助補充"}
 詞性：${part}
-英文翻譯：${translation || "請補充"}
-生活情境：${context || "請自行設計適合的生活情境"}
+英文翻譯：${translation || "請協助提供"}
 
-【簡報內容要求】
-1. 第一頁：介紹生詞及注音。
-2. 第二頁：說明生詞意思及詞性。
-3. 第三頁：提供簡單易懂的例句。
-4. 第四頁：設計生活情境，幫助學生理解生詞。
-5. 第五頁：設計簡單的課堂練習。
+【二、生詞意思】
+${meaning}
 
-請使用符合${level}學生程度的詞彙，
-內容清楚、簡單，適合華語課堂教學。
-請避免使用超出學生程度的生詞。`;
+【三、參考例句】
+${example}
 
-    document.getElementById("result").innerText =
-        "【生詞簡報製作提示詞】\n\n" + currentPrompt;
+【四、簡報製作要求】
+
+請設計一份適合 ${level} 程度華語學習者的生詞教學簡報，共 5 張投影片。
+
+第1張：生詞介紹
+介紹生詞、注音、詞性及英文翻譯。
+
+第2張：生詞意思
+使用簡單、容易理解的中文解釋生詞。
+
+第3張：圖片情境
+提供適合這個生詞的圖片設計建議，幫助學生理解詞義。
+
+第4張：例句教學
+呈現參考例句，並分析句子的意思與使用方式。
+
+第5張：學生練習
+設計選擇題、填空題或造句練習，並提供答案與簡單解釋。
+
+【五、其他要求】
+
+1. 使用符合 ${level} 程度的簡單詞彙。
+2. 每張投影片要有清楚的標題。
+3. 例句要自然，符合真實生活情境。
+4. 每張投影片提供圖片設計建議。
+5. 練習題要附上正確答案。
+6. 使用清楚、活潑的教學風格。
+7. 不要加入與本次生詞無關的內容。
+8. 若原始資料有錯誤或不清楚之處，請先指出，不要自行編造。
+
+請依照以上條件，輸出完整的 5 張投影片內容。`;
+
+  document.getElementById("result").value = prompt;
+
+  document.getElementById("result").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
 
 function copyPrompt() {
-    if (!currentPrompt) {
-        alert("請先產生提示詞！");
-        return;
+
+  const result =
+    document.getElementById("result");
+
+  if (!result.value.trim()) {
+    alert("請先產生簡報提示詞！");
+    return;
+  }
+
+  result.select();
+  result.setSelectionRange(0, result.value.length);
+
+  if (navigator.clipboard && window.isSecureContext) {
+
+    navigator.clipboard.writeText(result.value)
+      .then(() => alert("提示詞已成功複製！"))
+      .catch(() => fallbackCopy(result));
+
+  } else {
+    fallbackCopy(result);
+  }
+}
+
+function fallbackCopy(result) {
+
+  try {
+    const success = document.execCommand("copy");
+
+    if (success) {
+      alert("提示詞已成功複製！");
+    } else {
+      alert("複製失敗，請手動選取提示詞。");
     }
 
-    navigator.clipboard.writeText(currentPrompt)
-        .then(() => alert("提示詞已複製！"))
-        .catch(() => alert("複製失敗，請手動選取文字複製。"));
+  } catch (error) {
+    alert("複製失敗，請手動選取提示詞。");
+  }
 }
+
+function clearForm() {
+
+  document.getElementById("word").value = "";
+  document.getElementById("level").value = "初級";
+  document.getElementById("zhuyin").value = "";
+  document.getElementById("part").value = "名詞";
+  document.getElementById("meaning").value = "";
+  document.getElementById("translation").value = "";
+  document.getElementById("example").value = "";
+  document.getElementById("result").value = "";
+
+}
+
 </script>
 
 </body>
