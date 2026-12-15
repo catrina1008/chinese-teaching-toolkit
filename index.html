@@ -50,6 +50,10 @@ button {
     margin: 8px 0;
 }
 
+button:hover {
+    background: #67469c;
+}
+
 .result {
     background: #f8f5ff;
     padding: 18px;
@@ -76,18 +80,16 @@ button {
 
 <label>選擇學生程度：</label>
 <select id="level">
-<option>初級</option>
-<option>中級</option>
-<option>高級</option>
+    <option>初級</option>
+    <option>中級</option>
+    <option>高級</option>
 </select>
 
 <button onclick="generate()">產生教學內容</button>
 
-<div id="result" class="result">教學內容會顯示在這裡。</div>
-
-<button onclick="downloadLesson()">
-    下載備課內容
-</button>
+<div id="result" class="result">
+    教學內容會顯示在這裡。
+</div>
 
 <hr>
 
@@ -98,15 +100,15 @@ button {
 
 <label>選擇學生程度：</label>
 <select id="grammarLevel">
-<option>初級</option>
-<option>中級</option>
-<option>高級</option>
+    <option>初級</option>
+    <option>中級</option>
+    <option>高級</option>
 </select>
 
 <button onclick="generateGrammar()">產生語法教學</button>
 
 <div id="grammarResult" class="result">
-語法教學內容會顯示在這裡。
+    語法教學內容會顯示在這裡。
 </div>
 
 <hr>
@@ -118,48 +120,26 @@ button {
 
 <label>選擇題目類型：</label>
 <select id="quizType">
-<option>選擇題</option>
-<option>填空題</option>
-<option>造句題</option>
+    <option>選擇題</option>
+    <option>填空題</option>
+    <option>造句題</option>
 </select>
 
 <button onclick="generateQuiz()">產生練習題</button>
 
 <div id="quizResult" class="result">
-練習題會顯示在這裡。
+    練習題會顯示在這裡。
 </div>
 
+<hr>
+
+<button onclick="downloadLesson()">下載備課內容</button>
+
 </div>
-
-function downloadLesson() {
-
-    let wordResult = document.getElementById("result").innerText;
-    let grammarResult = document.getElementById("grammarResult").innerText;
-    let quizResult = document.getElementById("quizResult").innerText;
-
-    let content =
-        "華語 AI 備課小幫手\n\n" +
-        "一、生詞教學\n" + wordResult + "\n\n" +
-        "二、語法教學\n" + grammarResult + "\n\n" +
-        "三、練習題\n" + quizResult;
-
-    let blob = new Blob(
-        ["\uFEFF" + content],
-        { type: "text/plain;charset=utf-8" }
-    );
-
-    let url = URL.createObjectURL(blob);
-    let link = document.createElement("a");
-
-    link.href = url;
-    link.download = "華語備課內容.txt";
-    link.click();
-
-    URL.revokeObjectURL(url);
-}
 
 <script>
 
+// 一、生詞教學功能
 function generate() {
     let word = document.getElementById("word").value.trim();
     let level = document.getElementById("level").value;
@@ -187,6 +167,7 @@ function generate() {
 }
 
 
+// 二、語法教學功能
 function generateGrammar() {
     let grammar = document.getElementById("grammar").value.trim();
     let level = document.getElementById("grammarLevel").value;
@@ -219,6 +200,7 @@ function generateGrammar() {
 }
 
 
+// 三、練習題功能
 function generateQuiz() {
     let word = document.getElementById("quizWord").value.trim();
     let type = document.getElementById("quizType").value;
@@ -256,6 +238,39 @@ function generateQuiz() {
         "<p>練習生詞：" + word + "</p>" +
         "<p>題目類型：" + type + "</p>" +
         question;
+}
+
+
+// 四、下載備課內容功能
+function downloadLesson() {
+
+    let wordResult = document.getElementById("result").innerText;
+    let grammarResult = document.getElementById("grammarResult").innerText;
+    let quizResult = document.getElementById("quizResult").innerText;
+
+    let content =
+        "華語 AI 備課小幫手\n\n" +
+        "一、生詞教學\n" + wordResult + "\n\n" +
+        "二、語法教學\n" + grammarResult + "\n\n" +
+        "三、練習題\n" + quizResult;
+
+    let blob = new Blob(
+        ["\uFEFF" + content],
+        { type: "text/plain;charset=utf-8" }
+    );
+
+    let url = URL.createObjectURL(blob);
+    let link = document.createElement("a");
+
+    link.href = url;
+    link.download = "華語備課內容.txt";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setTimeout(function() {
+        URL.revokeObjectURL(url);
+    }, 1000);
 }
 
 </script>
