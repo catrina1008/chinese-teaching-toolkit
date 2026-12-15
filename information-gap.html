@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Information Gap 資訊差工作單生成器</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #f7f2ff;
+  color: #413653;
+}
+
+header {
+  background: linear-gradient(135deg, #9b83c8, #c5a9e8);
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+header h1 {
+  margin: 0 0 10px;
+  font-size: 27px;
+}
+
+header p {
+  margin: 0;
+}
+
+main {
+  width: 90%;
+  max-width: 900px;
+  margin: 28px auto;
+}
+
+.panel {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px #6b53851a;
+}
+
+h2 {
+  color: #7655a5;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 16px 0 7px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d8cce9;
+  border-radius: 9px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 20px;
+  margin-top: 16px;
+  background: #8665b5;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #6e4d9c;
+}
+
+.secondary {
+  background: #a99ab9;
+  margin-left: 8px;
+}
+
+.back {
+  display: inline-block;
+  color: #7655a5;
+  text-decoration: none;
+  margin-bottom: 18px;
+}
+
+.note {
+  color: #796d88;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+#results {
+  display: none;
+}
+
+.worksheet {
+  background: #fff;
+  border: 2px solid #ddcfee;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+.worksheet h3 {
+  color: #7655a5;
+  margin-top: 0;
+}
+
+.student-label {
+  display: inline-block;
+  background: #eee5fa;
+  color: #604583;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+}
+
+th, td {
+  border: 1px solid #d8cce9;
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background: #eee5fa;
+  color: #604583;
+}
+
+td {
+  min-height: 40px;
+}
+
+.question-box {
+  background: #f7f2ff;
+  padding: 12px;
+  border-radius: 9px;
+  margin-top: 15px;
+}
+
+.actions {
+  text-align: center;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  header, .form-panel, .back, .actions, .screen-note {
+    display: none !important;
+  }
+
+  main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  #results {
+    display: block !important;
+  }
+
+  .worksheet {
+    border: 1px solid #999;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    min-height: 90vh;
+    page-break-after: always;
+  }
+
+  .worksheet:last-child {
+    page-break-after: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Information Gap 資訊差工作單生成器</h1>
+  <p>透過兩人合作與溝通，完成華語課堂任務</p>
+</header>
+
+<main>
+
+<a class="back" href="index.html">← 回到首頁</a>
+
+<section class="panel form-panel">
+  <h2>一、設定活動內容</h2>
+
+  <label for="topic">選擇活動主題</label>
+  <select id="topic">
+    <option value="weekend">週末活動安排</option>
+    <option value="restaurant">餐廳點餐</option>
+    <option value="campus">校園生活</option>
+  </select>
+
+  <label for="title">工作單標題</label>
+  <input id="title" value="週末活動安排">
+
+  <label for="level">學習者程度</label>
+  <select id="level">
+    <option value="初級">初級</option>
+    <option value="中級">中級</option>
+    <option value="高級">高級</option>
+  </select>
+
+  <label for="goal">教學目標</label>
+  <textarea id="goal">學生能透過提問與回答，和同學交換資訊，完成共同任務。</textarea>
+
+  <label for="grammar">本次練習的句型</label>
+  <textarea id="grammar">請問……在哪裡？、……多少錢？、你有……嗎？</textarea>
+
+  <label for="instructions">活動說明</label>
+  <textarea id="instructions">兩人一組，各自拿到不同的資料。請用中文詢問同學，完成自己工作單上的空格。</textarea>
+
+  <button type="button" onclick="generateWorksheets()">
+    產生 A、B 工作單
+  </button>
+
+  <button type="button" class="secondary" onclick="clearForm()">
+    清除內容
+  </button>
+
+  <p class="note">
+    系統提供三種預設情境。產生後，學生 A 和學生 B
+    會取得不同資訊，必須透過中文對話完成工作單。
+  </p>
+</section>
+
+<section class="panel">
+  <h2>二、工作單生成結果</h2>
+
+  <p class="note screen-note">
+    產生工作單後，可以列印兩份，分別交給學生 A 和學生 B。
+  </p>
+
+  <div id="results">
+    <div id="sheetA" class="worksheet"></div>
+    <div id="sheetB" class="worksheet"></div>
+  </div>
+
+  <div class="actions">
+    <button type="button" onclick="printWorksheets()">
+      列印 A、B 工作單
+    </button>
+  </div>
+</section>
+
+<section class="panel form-panel">
+  <h2>三、教學使用方式</h2>
+  <p class="note">
+    1. 選擇一個活動主題。<br>
+    2. 按下「產生 A、B 工作單」。<br>
+    3. 將 A 工作單交給學生 A，B 工作單交給學生 B。<br>
+    4. 學生不能直接看對方的工作單。<br>
+    5. 學生使用中文互相提問，填寫缺少的資訊。<br>
+    6. 完成後，兩人一起核對答案。
+  </p>
+</section>
+
+</main>
+
+<script>
+
+const templates = {
+
+  weekend: {
+    columns: [
+      { key: "time", label: "時間" },
+      { key: "activity", label: "活動" },
+      { key: "place", label: "地點" },
+      { key: "cost", label: "費用" }
+    ],
+
+    visibleA: ["time", "activity"],
+    visibleB: ["place", "cost"],
+
+    rows: [
+      {
+        time: "星期六上午",
+        activity: "看電影",
+        place: "電影院",
+        cost: "250元"
+      },
+      {
+        time: "星期六下午",
+        activity: "打羽毛球",
+        place: "運動中心",
+        cost: "100元"
+      },
+      {
+        time: "星期日上午",
+        activity: "逛書店",
+        place: "市區書店",
+        cost: "免費"
+      },
+      {
+        time: "星期日下午",
+        activity: "吃午餐",
+        place: "學校附近",
+        cost: "150元"
+      }
+    ]
+  },
+
+  restaurant: {
+    columns: [
+      { key: "meal", label: "餐別" },
+      { key: "dish", label: "餐點" },
+      { key: "price", label: "價格" },
+      { key: "feature", label: "特色" }
+    ],
+
+    visibleA: ["meal", "dish"],
+    visibleB: ["price", "feature"],
+
+    rows: [
+      {
+        meal: "早餐",
+        dish: "蛋餅",
+        price: "35元",
+        feature: "有蛋和蔬菜"
+      },
+      {
+        meal: "午餐",
+        dish: "雞肉飯",
+        price: "80元",
+        feature: "有雞肉和白飯"
+      },
+      {
+        meal: "下午茶",
+        dish: "珍珠奶茶",
+        price: "60元",
+        feature: "可以選甜度"
+      },
+      {
+        meal: "晚餐",
+        dish: "牛肉麵",
+        price: "150元",
+        feature: "有牛肉和麵條"
+      }
+    ]
+  },
+
+  campus: {
+    columns: [
+      { key: "day", label: "日期" },
+      { key: "event", label: "活動" },
+      { key: "place", label: "地點" },
+      { key: "bring", label: "需要準備" }
+    ],
+
+    visibleA: ["day", "event"],
+    visibleB: ["place", "bring"],
+
+    rows: [
+      {
+        day: "星期一",
+        event: "中文課",
+        place: "教室 301",
+        bring: "課本和筆記本"
+      },
+      {
+        day: "星期二",
+        event: "社團活動",
+        place: "活動中心",
+        bring: "學生證"
+      },
+      {
+        day: "星期三",
+        event: "圖書館讀書",
+        place: "圖書館二樓",
+        bring: "筆電和耳機"
+      },
+      {
+        day: "星期四",
+        event: "小組報告",
+        place: "教室 205",
+        bring: "報告資料"
+      }
+    ]
+  }
+
+};
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
+
+function createSheet(student, data, visibleKeys, hiddenKeys,
+                     title, level, goal, grammar, instructions) {
+
+  const columnHeaders = data.columns.map(col =>
+    `<th>${escapeHTML(col.label)}</th>`
+  ).join("");
+
+  const rows = data.rows.map((row, index) => {
+
+    const cells = data.columns.map(col => {
+
+      const value = visibleKeys.includes(col.key)
+        ? escapeHTML(row[col.key])
+        : "＿＿＿＿";
+
+      return `<td>${value}</td>`;
+    }).join("");
+
+    return `<tr><td>${index + 1}</td>${cells}</tr>`;
+  }).join("");
+
+  const hiddenLabels = data.columns
+    .filter(col => hiddenKeys.includes(col.key))
+    .map(col => col.label)
+    .join("、");
+
+  return `
+    <div class="student-label">學生 ${student} 工作單</div>
+
+    <h3>${escapeHTML(title)}</h3>
+
+    <p><strong>程度：</strong>${escapeHTML(level)}</p>
+
+    <p><strong>教學目標：</strong>${escapeHTML(goal)}</p>
+
+    <p><strong>活動任務：</strong>${escapeHTML(instructions)}</p>
+
+    <p>
+      <strong>活動規則：</strong>
+      你只知道部分資料，請詢問同學，找出空格中的資訊。
+      不可以直接看對方的工作單。
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>編號</th>
+          ${columnHeaders}
+        </tr>
+      </thead>
+      <tbody>
+        ${rows}
+      </tbody>
+    </table>
+
+    <div class="question-box">
+      <strong>可以使用的句型：</strong><br>
+      ${escapeHTML(grammar)}
+    </div>
+
+    <div class="question-box">
+      <strong>詢問提示：</strong><br>
+      請問這個活動的${escapeHTML(hiddenLabels)}是什麼？<br>
+      可以再說一次嗎？<br>
+      謝謝你的回答！
+    </div>
+
+    <p><strong>完成後，請和同學一起檢查答案。</strong></p>
+  `;
+}
+
+function generateWorksheets() {
+
+  const topic = document.getElementById("topic").value;
+  const data = templates[topic];
+
+  const title = document.getElementById("title").value.trim();
+  const level = document.getElementById("level").value;
+  const goal = document.getElementById("goal").value.trim();
+  const grammar = document.getElementById("grammar").value.trim();
+  const instructions = document.getElementById("instructions").value.trim();
+
+  if (!title || !goal || !grammar || !instructions) {
+    alert("請完整填寫標題、教學目標、句型和活動說明！");
+    return;
+  }
+
+  document.getElementById("sheetA").innerHTML =
+    createSheet(
+      "A",
+      data,
+      data.visibleA,
+      data.visibleB,
+      title,
+      level,
+      goal,
+      grammar,
+      instructions
+    );
+
+  document.getElementById("sheetB").innerHTML =
+    createSheet(
+      "B",
+      data,
+      data.visibleB,
+      data.visibleA,
+      title,
+      level,
+      goal,
+      grammar,
+      instructions
+    );
+
+  document.getElementById("results").style.display = "block";
+  document.getElementById("results").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function printWorksheets() {
+
+  if (document.getElementById("results").style.display !== "block") {
+    alert("請先產生 A、B 工作單！");
+    return;
+  }
+
+  window.print();
+}
+
+function clearForm() {
+
+  document.getElementById("topic").value = "weekend";
+  document.getElementById("title").value = "週末活動安排";
+  document.getElementById("level").value = "初級";
+
+  document.getElementById("goal").value =
+    "學生能透過提問與回答，和同學交換資訊，完成共同任務。";
+
+  document.getElementById("grammar").value =
+    "請問……在哪裡？、……多少錢？、你有……嗎？";
+
+  document.getElementById("instructions").value =
+    "兩人一組，各自拿到不同的資料。請用中文詢問同學，完成自己工作單上的空格。";
+
+  document.getElementById("results").style.display = "none";
+  document.getElementById("sheetA").innerHTML = "";
+  document.getElementById("sheetB").innerHTML = "";
+}
+
+document.getElementById("topic").addEventListener("change", function() {
+  const titles = {
+    weekend: "週末活動安排",
+    restaurant: "餐廳點餐",
+    campus: "校園生活"
+  };
+
+  document.getElementById("title").value = titles[this.value];
+});
+
+</script>
+
+</body>
+</html>
