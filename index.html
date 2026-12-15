@@ -85,6 +85,10 @@ button {
 
 <div id="result" class="result">教學內容會顯示在這裡。</div>
 
+<button onclick="downloadLesson()">
+    下載備課內容
+</button>
+
 <hr>
 
 <h2>二、語法教學產生器</h2>
@@ -126,6 +130,33 @@ button {
 </div>
 
 </div>
+
+function downloadLesson() {
+
+    let wordResult = document.getElementById("result").innerText;
+    let grammarResult = document.getElementById("grammarResult").innerText;
+    let quizResult = document.getElementById("quizResult").innerText;
+
+    let content =
+        "華語 AI 備課小幫手\n\n" +
+        "一、生詞教學\n" + wordResult + "\n\n" +
+        "二、語法教學\n" + grammarResult + "\n\n" +
+        "三、練習題\n" + quizResult;
+
+    let blob = new Blob(
+        ["\uFEFF" + content],
+        { type: "text/plain;charset=utf-8" }
+    );
+
+    let url = URL.createObjectURL(blob);
+    let link = document.createElement("a");
+
+    link.href = url;
+    link.download = "華語備課內容.txt";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
 
 <script>
 
