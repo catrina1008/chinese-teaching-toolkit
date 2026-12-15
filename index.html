@@ -7,142 +7,530 @@
 <title>華語 AI 備課小幫手</title>
 
 <style>
-body {
-    font-family: Arial, sans-serif;
-    background: #f3f0ff;
-    padding: 20px;
-    color: #444;
-}
-
-.container {
-    max-width: 700px;
-    margin: auto;
-    background: white;
-    padding: 25px;
-    border-radius: 18px;
-}
-
-h1 {
-    text-align: center;
-    color: #7355a5;
-}
-
-h2 {
-    color: #8064b5;
-}
-
-input, select {
-    width: 95%;
-    padding: 12px;
-    margin: 10px 0;
-    border: 1px solid #ccc;
-    border-radius: 8px;
+* {
     box-sizing: border-box;
 }
 
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", Arial, sans-serif;
+    background: #f7f5fc;
+    color: #443b55;
+}
+
+header {
+    background: white;
+    padding: 16px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 2px 12px #ddd5ed;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: #7656a8;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+nav button {
+    background: transparent;
+    color: #66547e;
+    padding: 9px 12px;
+    margin: 0;
+}
+
+nav button:hover,
+nav button.active {
+    background: #eee7fa;
+    color: #6845a0;
+}
+
 button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    margin: 8px 4px 8px 0;
     background: #8064b5;
     color: white;
-    border: none;
-    padding: 12px 22px;
-    border-radius: 8px;
     cursor: pointer;
-    margin: 8px 0;
+    font-size: 15px;
 }
 
 button:hover {
     background: #67469c;
 }
 
+main {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.hero {
+    background: linear-gradient(135deg, #eee7fb, #e2d9f4);
+    border-radius: 24px;
+    padding: 65px 35px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    color: #694b9c;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #66577b;
+}
+
+.hero .start {
+    margin-top: 18px;
+    padding: 14px 30px;
+}
+
+.section-title {
+    color: #7656a8;
+    margin-bottom: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 17px;
+    box-shadow: 0 3px 14px #e8e1f1;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card .emoji {
+    font-size: 35px;
+}
+
+.card h3 {
+    color: #7656a8;
+}
+
+.card p {
+    color: #777;
+    line-height: 1.7;
+}
+
+.panel {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 3px 14px #e8e1f1;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #7656a8;
+}
+
+label {
+    display: block;
+    margin-top: 16px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #d8cee8;
+    border-radius: 9px;
+    font-size: 15px;
+    background: #fff;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
 .result {
     background: #f8f5ff;
-    padding: 18px;
+    padding: 20px;
     border-radius: 12px;
     margin-top: 20px;
-    line-height: 1.8;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.notice {
+    background: #fff8e9;
+    border-left: 4px solid #d8ae60;
+    padding: 13px;
+    border-radius: 7px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #8c819d;
+    font-size: 14px;
+}
+
+@media(max-width:600px) {
+    .hero {
+        padding: 40px 20px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    header {
+        justify-content: center;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
+    <div class="logo">📚 華語 AI 備課小幫手</div>
 
-<h1>華語 AI 備課小幫手</h1>
-<p style="text-align:center;">幫助華語教師快速準備教學內容</p>
+    <nav>
+        <button class="active" onclick="showPage('home',this)">首頁</button>
+        <button onclick="showPage('vocab',this)">生詞教學</button>
+        <button onclick="showPage('grammar',this)">語法教學</button>
+        <button onclick="showPage('quiz',this)">練習題</button>
+        <button onclick="showPage('image',this)">圖片教學</button>
+        <button onclick="showPage('video',this)">影片教學</button>
+        <button onclick="showPage('download',this)">備課下載</button>
+        <button onclick="showPage('about',this)">關於系統</button>
+    </nav>
+</header>
 
-<hr>
+<main>
 
-<h2>一、生詞教學產生器</h2>
+<!-- 首頁 -->
+<section id="home" class="page active">
 
-<label>請輸入華語生詞：</label>
-<input id="word" placeholder="例如：圖書館">
+    <div class="hero">
+        <div style="font-size:55px;">📖 ✨</div>
+        <h1>華語 AI 備課小幫手</h1>
+        <p>
+            讓華語教學備課更簡單、更有效率！<br>
+            整合生詞、語法、練習題與多媒體教學資源。
+        </p>
+        <button class="start" onclick="showPage('vocab')">
+            開始使用 →
+        </button>
+    </div>
 
-<label>選擇學生程度：</label>
-<select id="level">
-    <option>初級</option>
-    <option>中級</option>
-    <option>高級</option>
-</select>
+    <h2 class="section-title">教學工具一覽</h2>
 
-<button onclick="generate()">產生教學內容</button>
+    <div class="grid">
 
-<div id="result" class="result">
-    教學內容會顯示在這裡。
-</div>
+        <div class="card" onclick="showPage('vocab')">
+            <div class="emoji">📚</div>
+            <h3>生詞教學</h3>
+            <p>整理生詞、注音、詞性、翻譯與例句。</p>
+        </div>
 
-<hr>
+        <div class="card" onclick="showPage('grammar')">
+            <div class="emoji">📝</div>
+            <h3>語法教學</h3>
+            <p>產生語法說明與教學例句。</p>
+        </div>
 
-<h2>二、語法教學產生器</h2>
+        <div class="card" onclick="showPage('quiz')">
+            <div class="emoji">✏️</div>
+            <h3>練習題生成</h3>
+            <p>製作選擇題、填空題與造句題。</p>
+        </div>
 
-<label>請輸入語法點：</label>
-<input id="grammar" placeholder="例如：因為……所以……">
+        <div class="card" onclick="showPage('image')">
+            <div class="emoji">🖼️</div>
+            <h3>圖片輔助教學</h3>
+            <p>依照生詞或語法設計圖片提示詞。</p>
+        </div>
 
-<label>選擇學生程度：</label>
-<select id="grammarLevel">
-    <option>初級</option>
-    <option>中級</option>
-    <option>高級</option>
-</select>
+        <div class="card" onclick="showPage('video')">
+            <div class="emoji">🎬</div>
+            <h3>影片教學</h3>
+            <p>設計適合華語課程的影片情境提示詞。</p>
+        </div>
 
-<button onclick="generateGrammar()">產生語法教學</button>
+        <div class="card" onclick="showPage('download')">
+            <div class="emoji">📥</div>
+            <h3>備課內容下載</h3>
+            <p>整合生詞、語法及練習題內容。</p>
+        </div>
 
-<div id="grammarResult" class="result">
-    語法教學內容會顯示在這裡。
-</div>
+    </div>
 
-<hr>
+</section>
 
-<h2>三、華語練習題產生器</h2>
 
-<label>請輸入練習生詞：</label>
-<input id="quizWord" placeholder="例如：學校">
+<!-- 生詞教學 -->
+<section id="vocab" class="page">
+    <div class="panel">
+        <h2>📚 生詞教學產生器</h2>
 
-<label>選擇題目類型：</label>
-<select id="quizType">
-    <option>選擇題</option>
-    <option>填空題</option>
-    <option>造句題</option>
-</select>
+        <label>請輸入華語生詞</label>
+        <input id="word" placeholder="例如：圖書館">
 
-<button onclick="generateQuiz()">產生練習題</button>
+        <label>選擇學生程度</label>
+        <select id="level">
+            <option>初級</option>
+            <option>中級</option>
+            <option>高級</option>
+        </select>
 
-<div id="quizResult" class="result">
-    練習題會顯示在這裡。
-</div>
+        <label>注音</label>
+        <input id="zhuyin" placeholder="例如：ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ">
 
-<hr>
+        <label>詞性</label>
+        <select id="partOfSpeech">
+            <option>名詞</option>
+            <option>動詞</option>
+            <option>形容詞</option>
+            <option>副詞</option>
+            <option>其他</option>
+        </select>
 
-<button onclick="downloadLesson()">下載備課內容</button>
+        <label>英文翻譯</label>
+        <input id="translation" placeholder="例如：Library">
 
-</div>
+        <button onclick="generate()">產生生詞教學</button>
+
+        <div id="result" class="result">
+            生詞教學內容會顯示在這裡。
+        </div>
+    </div>
+</section>
+
+
+<!-- 語法教學 -->
+<section id="grammar" class="page">
+    <div class="panel">
+        <h2>📝 語法教學產生器</h2>
+
+        <label>請輸入語法點</label>
+        <input id="grammarInput" placeholder="例如：因為……所以……">
+
+        <label>學生程度</label>
+        <select id="grammarLevel">
+            <option>初級</option>
+            <option>中級</option>
+            <option>高級</option>
+        </select>
+
+        <button onclick="generateGrammar()">產生語法教學</button>
+
+        <div id="grammarResult" class="result">
+            語法教學內容會顯示在這裡。
+        </div>
+    </div>
+</section>
+
+
+<!-- 練習題 -->
+<section id="quiz" class="page">
+    <div class="panel">
+        <h2>✏️ 華語練習題產生器</h2>
+
+        <label>請輸入練習生詞</label>
+        <input id="quizWord" placeholder="例如：學校">
+
+        <label>選擇題目類型</label>
+        <select id="quizType">
+            <option>選擇題</option>
+            <option>填空題</option>
+            <option>造句題</option>
+        </select>
+
+        <button onclick="generateQuiz()">產生練習題</button>
+
+        <div id="quizResult" class="result">
+            練習題會顯示在這裡。
+        </div>
+    </div>
+</section>
+
+
+<!-- 圖片教學 -->
+<section id="image" class="page">
+    <div class="panel">
+        <h2>🖼️ 圖片輔助教學</h2>
+
+        <p>輸入生詞或語法，設計適合圖片教學的情境提示詞。</p>
+
+        <label>教學主題</label>
+        <input id="imageTopic" placeholder="例如：圖書館">
+
+        <label>圖片情境</label>
+        <select id="imageStyle">
+            <option>生活情境插畫</option>
+            <option>教科書風格插畫</option>
+            <option>簡單卡通風格</option>
+            <option>寫實生活照片風格</option>
+        </select>
+
+        <button onclick="generateImagePrompt()">產生圖片提示詞</button>
+
+        <div id="imageResult" class="result">
+            圖片提示詞會顯示在這裡。
+        </div>
+    </div>
+</section>
+
+
+<!-- 影片教學 -->
+<section id="video" class="page">
+    <div class="panel">
+        <h2>🎬 影片教學</h2>
+
+        <p>設計適合華語課堂使用的短影片情境。</p>
+
+        <label>影片教學主題</label>
+        <input id="videoTopic" placeholder="例如：在餐廳點餐">
+
+        <label>影片長度</label>
+        <select id="videoLength">
+            <option>15 秒</option>
+            <option>30 秒</option>
+            <option>1 分鐘</option>
+        </select>
+
+        <label>學生程度</label>
+        <select id="videoLevel">
+            <option>初級</option>
+            <option>中級</option>
+            <option>高級</option>
+        </select>
+
+        <button onclick="generateVideoPrompt()">產生影片提示詞</button>
+
+        <div id="videoResult" class="result">
+            影片教學提示詞會顯示在這裡。
+        </div>
+    </div>
+</section>
+
+
+<!-- 備課下載 -->
+<section id="download" class="page">
+    <div class="panel">
+        <h2>📥 備課內容下載</h2>
+
+        <p>將已產生的生詞、語法及練習題內容整合成文字檔。</p>
+
+        <button onclick="downloadLesson()">下載備課內容 TXT</button>
+
+        <div id="downloadResult" class="result">
+            點擊按鈕即可下載目前的備課內容。
+        </div>
+    </div>
+</section>
+
+
+<!-- 關於系統 -->
+<section id="about" class="page">
+    <div class="panel">
+        <h2>💜 關於本系統</h2>
+
+        <p>
+            華語 AI 備課小幫手是一個以華語教學為核心的數位備課平台，
+            協助教師整理教學內容與設計課堂活動。
+        </p>
+
+        <h3>系統主要功能</h3>
+        <ul>
+            <li>生詞教學內容整理</li>
+            <li>語法教學內容產生</li>
+            <li>華語練習題設計</li>
+            <li>圖片與影片教學提示詞設計</li>
+            <li>備課內容下載</li>
+        </ul>
+
+        <div class="notice">
+            目前版本使用預設規則與範本產生內容，尚未串接真正的 AI 模型。
+            教師使用前請確認注音、翻譯及教學內容是否正確。
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    華語 AI 備課小幫手 © 2026<br>
+    讓華語教學備課更簡單
+</footer>
+
 
 <script>
 
-// 一、生詞教學功能
+// 頁面切換
+function showPage(pageId, button) {
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        document.querySelectorAll("nav button").forEach(function(btn) {
+            if (btn.getAttribute("onclick").includes("'" + pageId + "'")) {
+                btn.classList.add("active");
+            }
+        });
+    }
+
+    window.scrollTo(0, 0);
+}
+
+
+// 生詞教學
 function generate() {
     let word = document.getElementById("word").value.trim();
     let level = document.getElementById("level").value;
+    let zhuyin = document.getElementById("zhuyin").value.trim();
+    let part = document.getElementById("partOfSpeech").value;
+    let translation = document.getElementById("translation").value.trim();
 
     if (!word) {
         alert("請先輸入生詞！");
@@ -160,16 +548,19 @@ function generate() {
     }
 
     document.getElementById("result").innerHTML =
-        "<h2>教學結果</h2>" +
+        "<h3>生詞教學結果</h3>" +
         "<p>生詞：" + word + "</p>" +
+        "<p>注音：" + (zhuyin || "尚未填寫") + "</p>" +
+        "<p>詞性：" + part + "</p>" +
+        "<p>英文翻譯：" + (translation || "尚未填寫") + "</p>" +
         "<p>學生程度：" + level + "</p>" +
         "<p>例句：" + example + "</p>";
 }
 
 
-// 二、語法教學功能
+// 語法教學
 function generateGrammar() {
-    let grammar = document.getElementById("grammar").value.trim();
+    let grammar = document.getElementById("grammarInput").value.trim();
     let level = document.getElementById("grammarLevel").value;
 
     if (!grammar) {
@@ -192,7 +583,7 @@ function generateGrammar() {
     }
 
     document.getElementById("grammarResult").innerHTML =
-        "<h2>語法教學結果</h2>" +
+        "<h3>語法教學結果</h3>" +
         "<p>語法點：" + grammar + "</p>" +
         "<p>學生程度：" + level + "</p>" +
         "<p>語法說明：" + explanation + "</p>" +
@@ -200,13 +591,13 @@ function generateGrammar() {
 }
 
 
-// 三、練習題功能
+// 練習題
 function generateQuiz() {
     let word = document.getElementById("quizWord").value.trim();
     let type = document.getElementById("quizType").value;
 
     if (!word) {
-        alert("請先輸入生詞！");
+        alert("請先輸入練習生詞！");
         return;
     }
 
@@ -219,14 +610,12 @@ function generateQuiz() {
             "<p>B. 我今天吃了" + word + "。</p>" +
             "<p>C. 我今天喝了" + word + "。</p>" +
             "<p>教師可依照生詞調整選項。</p>";
-
     } else if (type === "填空題") {
         question =
             "<p>請填入適當的生詞：</p>" +
             "<p>我每天都會去＿＿＿＿學習。</p>" +
             "<p>提示：" + word + "</p>" +
             "<p>參考答案：" + word + "</p>";
-
     } else {
         question =
             "<p>請使用「" + word + "」造一個完整的句子。</p>" +
@@ -234,16 +623,61 @@ function generateQuiz() {
     }
 
     document.getElementById("quizResult").innerHTML =
-        "<h2>練習題結果</h2>" +
+        "<h3>練習題結果</h3>" +
         "<p>練習生詞：" + word + "</p>" +
         "<p>題目類型：" + type + "</p>" +
         question;
 }
 
 
-// 四、下載備課內容功能
-function downloadLesson() {
+// 圖片教學提示詞
+function generateImagePrompt() {
+    let topic = document.getElementById("imageTopic").value.trim();
+    let style = document.getElementById("imageStyle").value;
 
+    if (!topic) {
+        alert("請先輸入教學主題！");
+        return;
+    }
+
+    let prompt =
+        "請製作一張適合華語初學者使用的教學圖片。" +
+        "主題為「" + topic + "」。" +
+        "圖片風格：" + style + "。" +
+        "畫面清楚、主題突出、背景簡潔，" +
+        "適合放入華語教材中，避免出現錯誤文字。";
+
+    document.getElementById("imageResult").innerText =
+        "圖片教學提示詞：\n\n" + prompt;
+}
+
+
+// 影片教學提示詞
+function generateVideoPrompt() {
+    let topic = document.getElementById("videoTopic").value.trim();
+    let length = document.getElementById("videoLength").value;
+    let level = document.getElementById("videoLevel").value;
+
+    if (!topic) {
+        alert("請先輸入影片主題！");
+        return;
+    }
+
+    let prompt =
+        "請設計一段華語教學短影片。" +
+        "主題：「" + topic + "」。" +
+        "影片長度：" + length + "。" +
+        "學生程度：" + level + "。" +
+        "請安排生活化場景、簡單對話、清楚的中文發音，" +
+        "並在結尾呈現本次學習重點。";
+
+    document.getElementById("videoResult").innerText =
+        "影片教學提示詞：\n\n" + prompt;
+}
+
+
+// 下載備課內容
+function downloadLesson() {
     let wordResult = document.getElementById("result").innerText;
     let grammarResult = document.getElementById("grammarResult").innerText;
     let quizResult = document.getElementById("quizResult").innerText;
@@ -271,6 +705,9 @@ function downloadLesson() {
     setTimeout(function() {
         URL.revokeObjectURL(url);
     }, 1000);
+
+    document.getElementById("downloadResult").innerText =
+        "備課內容已送出下載，請查看瀏覽器的下載紀錄。";
 }
 
 </script>
