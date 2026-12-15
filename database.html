@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教材比對與分級查詢工具</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #f7f2ff;
+  color: #413653;
+}
+
+header {
+  background: linear-gradient(135deg, #9b83c8, #c5a9e8);
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+header h1 {
+  margin: 0 0 10px;
+  font-size: 27px;
+}
+
+header p {
+  margin: 0;
+}
+
+main {
+  width: 90%;
+  max-width: 950px;
+  margin: 28px auto;
+}
+
+.panel {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px #6b53851a;
+}
+
+h2 {
+  color: #7655a5;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: bold;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #d8cce9;
+  border-radius: 9px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 20px;
+  margin-top: 15px;
+  background: #8665b5;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #6e4d9c;
+}
+
+.secondary {
+  background: #a99ab9;
+  margin-left: 8px;
+}
+
+.back {
+  display: inline-block;
+  color: #7655a5;
+  text-decoration: none;
+  margin-bottom: 18px;
+}
+
+.note {
+  color: #796d88;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.link-card {
+  display: block;
+  padding: 15px;
+  margin-top: 12px;
+  background: #f7f2ff;
+  border-radius: 10px;
+  color: #7655a5;
+  text-decoration: none;
+  line-height: 1.7;
+}
+
+.link-card:hover {
+  background: #eee5fa;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.number-card {
+  background: #f7f2ff;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.number-card strong {
+  display: block;
+  font-size: 25px;
+  color: #7655a5;
+}
+
+.result-list {
+  background: #fcfaff;
+  padding: 15px;
+  border-radius: 10px;
+  line-height: 2;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th, td {
+  border: 1px solid #e5dbf2;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background: #eee5fa;
+  color: #604583;
+}
+
+td select, td input {
+  min-width: 120px;
+}
+
+.small-button {
+  padding: 8px 12px;
+  margin: 0;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    padding: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>教材比對與分級查詢工具</h1>
+  <p>比較教材生詞，整理詞彙差異與程度</p>
+</header>
+
+<main>
+
+<a class="back" href="index.html">← 回到首頁</a>
+
+<section class="panel">
+  <h2>一、輸入教材資料</h2>
+
+  <label for="nameA">教材 A 名稱</label>
+  <input id="nameA" placeholder="例如：當代中文第一冊">
+
+  <label for="wordsA">教材 A 生詞（每行輸入一個）</label>
+  <textarea id="wordsA" placeholder="你好&#10;老師&#10;學生&#10;學校&#10;朋友"></textarea>
+
+  <label for="nameB">教材 B 名稱</label>
+  <input id="nameB" placeholder="例如：實用視聽華語第一冊">
+
+  <label for="wordsB">教材 B 生詞（每行輸入一個）</label>
+  <textarea id="wordsB" placeholder="你好&#10;學生&#10;家庭&#10;工作&#10;朋友"></textarea>
+
+  <p class="note">
+    可使用換行、逗號或頓號分隔生詞。系統會自動去除重複詞語。
+  </p>
+
+  <button type="button" onclick="compareWords()">
+    開始比對教材
+  </button>
+
+  <button type="button" class="secondary" onclick="clearAll()">
+    清除內容
+  </button>
+</section>
+
+<section class="panel">
+  <h2>二、教材比對結果</h2>
+
+  <div id="summary">
+    輸入兩份教材的生詞後，按下「開始比對教材」。
+  </div>
+
+  <div id="resultA" class="result-list"></div>
+  <div id="resultB" class="result-list"></div>
+  <div id="resultCommon" class="result-list"></div>
+</section>
+
+<section class="panel">
+  <h2>三、生詞程度整理</h2>
+
+  <p class="note">
+    你可以先到國教院官方網站查詢生詞等級，
+    再回到這裡選擇程度並填寫備註。
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>生詞</th>
+          <th>教材來源</th>
+          <th>官方分級</th>
+          <th>備註</th>
+        </tr>
+      </thead>
+      <tbody id="wordTable">
+        <tr>
+          <td colspan="4">比對完成後，生詞會顯示在這裡。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <button type="button" onclick="downloadCSV()">
+    下載比對結果
+  </button>
+
+  <button type="button" class="secondary" onclick="copySummary()">
+    複製比對摘要
+  </button>
+</section>
+
+<section class="panel">
+  <h2>四、國教院官方查詢資源</h2>
+
+  <p class="note">
+    以下連結可以查詢正式的華語詞語分級資料，
+    請以官方網站顯示的結果為準。
+  </p>
+
+  <a class="link-card"
+     href="https://coct.naer.edu.tw/word.jsp"
+     target="_blank" rel="noopener">
+    <strong>國教院：詞語分級標準檢索系統</strong><br>
+    查詢生詞的等級、注音、拼音及相關資訊。
+  </a>
+
+  <a class="link-card"
+     href="https://coct.naer.edu.tw/page.jsp?ID=41"
+     target="_blank" rel="noopener">
+    <strong>國教院：詞表與文件下載</strong><br>
+    查看 TBCL 華語文詞表及相關參考資料。
+  </a>
+
+  <a class="link-card"
+     href="https://coct.naer.edu.tw/"
+     target="_blank" rel="noopener">
+    <strong>國教院華語文語料庫首頁</strong><br>
+    查看其他華語文教材及教學資源。
+  </a>
+</section>
+
+<section class="panel">
+  <h2>五、使用說明</h2>
+  <p class="note">
+    1. 輸入兩份教材的生詞。<br>
+    2. 按下「開始比對教材」。<br>
+    3. 查看兩份教材的共同詞語和不同詞語。<br>
+    4. 前往國教院網站查詢生詞程度。<br>
+    5. 回到本工具填寫分級與備註。<br>
+    6. 下載比對結果，保存教材分析資料。
+  </p>
+  <p class="note">
+    注意：本工具負責比較使用者輸入的詞語，
+    並提供官方分級查詢入口。分級資料需要自行查證與填寫，
+    不會自動取得國教院資料庫的查詢結果。
+  </p>
+</section>
+
+</main>
+
+<script>
+
+let comparisonData = [];
+let comparisonSummary = "";
+
+function getWords(id) {
+  const text = document.getElementById(id).value;
+
+  const words = text
+    .split(/[\n,，、;；]+/)
+    .map(word => word.trim())
+    .filter(word => word.length > 0);
+
+  return [...new Set(words)];
+}
+
+function compareWords() {
+
+  const nameA =
+    document.getElementById("nameA").value.trim() || "教材 A";
+
+  const nameB =
+    document.getElementById("nameB").value.trim() || "教材 B";
+
+  const wordsA = getWords("wordsA");
+  const wordsB = getWords("wordsB");
+
+  if (wordsA.length === 0 && wordsB.length === 0) {
+    alert("請至少輸入一份教材的生詞！");
+    return;
+  }
+
+  const setB = new Set(wordsB);
+
+  const common = wordsA.filter(word => setB.has(word));
+  const onlyA = wordsA.filter(word => !setB.has(word));
+  const onlyB = wordsB.filter(word => !wordsA.includes(word));
+
+  const allWords = [...wordsA, ...onlyB];
+
+  comparisonData = allWords.map(word => ({
+    word: word,
+    source: [
+      wordsA.includes(word) ? "教材 A" : "",
+      wordsB.includes(word) ? "教材 B" : ""
+    ].filter(Boolean).join("、"),
+    grade: "尚未查詢",
+    note: ""
+  }));
+
+  document.getElementById("summary").innerHTML = `
+    <div class="summary">
+      <div class="number-card">
+        ${nameA}
+        <strong>${wordsA.length}</strong>
+        <span>個不重複生詞</span>
+      </div>
+      <div class="number-card">
+        ${nameB}
+        <strong>${wordsB.length}</strong>
+        <span>個不重複生詞</span>
+      </div>
+      <div class="number-card">
+        共同生詞
+        <strong>${common.length}</strong>
+        <span>個</span>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("resultA").textContent =
+    `只出現在 ${nameA} 的生詞：` +
+    (onlyA.length ? onlyA.join("、") : "無");
+
+  document.getElementById("resultB").textContent =
+    `只出現在 ${nameB} 的生詞：` +
+    (onlyB.length ? onlyB.join("、") : "無");
+
+  document.getElementById("resultCommon").textContent =
+    `兩份教材都有的生詞：` +
+    (common.length ? common.join("、") : "無");
+
+  renderTable();
+
+  comparisonSummary =
+    `${nameA}：${wordsA.length} 個不重複生詞\n` +
+    `${nameB}：${wordsB.length} 個不重複生詞\n` +
+    `共同生詞：${common.join("、") || "無"}\n` +
+    `只出現在 ${nameA}：${onlyA.join("、") || "無"}\n` +
+    `只出現在 ${nameB}：${onlyB.join("、") || "無"}`;
+
+}
+
+function renderTable() {
+
+  const tbody = document.getElementById("wordTable");
+  tbody.replaceChildren();
+
+  const grades = [
+    "尚未查詢",
+    "基礎第1級",
+    "基礎第2級",
+    "基礎第3級",
+    "進階第4級",
+    "進階第5級",
+    "高階第6級",
+    "高階第7級",
+    "未查到／待確認"
+  ];
+
+  comparisonData.forEach((item, index) => {
+
+    const tr = document.createElement("tr");
+
+    const wordCell = document.createElement("td");
+    wordCell.textContent = item.word;
+
+    const sourceCell = document.createElement("td");
+    sourceCell.textContent = item.source;
+
+    const gradeCell = document.createElement("td");
+    const select = document.createElement("select");
+
+    grades.forEach(grade => {
+      const option = document.createElement("option");
+      option.value = grade;
+      option.textContent = grade;
+      select.appendChild(option);
+    });
+
+    select.value = item.grade;
+
+    select.addEventListener("change", function() {
+      comparisonData[index].grade = this.value;
+    });
+
+    gradeCell.appendChild(select);
+
+    const noteCell = document.createElement("td");
+    const noteInput = document.createElement("input");
+
+    noteInput.placeholder = "輸入備註";
+    noteInput.value = item.note;
+
+    noteInput.addEventListener("input", function() {
+      comparisonData[index].note = this.value;
+    });
+
+    noteCell.appendChild(noteInput);
+
+    tr.appendChild(wordCell);
+    tr.appendChild(sourceCell);
+    tr.appendChild(gradeCell);
+    tr.appendChild(noteCell);
+
+    tbody.appendChild(tr);
+
+  });
+}
+
+function downloadCSV() {
+
+  if (comparisonData.length === 0) {
+    alert("請先完成教材比對！");
+    return;
+  }
+
+  const rows = [
+    ["生詞", "教材來源", "官方分級", "備註"],
+    ...comparisonData.map(item => [
+      item.word,
+      item.source,
+      item.grade,
+      item.note
+    ])
+  ];
+
+  const csv = rows.map(row =>
+    row.map(value =>
+      '"' + String(value).replace(/"/g, '""') + '"'
+    ).join(",")
+  ).join("\n");
+
+  const blob = new Blob(
+    ["\uFEFF" + csv],
+    { type: "text/csv;charset=utf-8;" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "教材比對與分級結果.csv";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+function copySummary() {
+
+  if (!comparisonSummary) {
+    alert("請先完成教材比對！");
+    return;
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(comparisonSummary)
+      .then(() => alert("比對摘要已複製！"))
+      .catch(() => fallbackCopy(comparisonSummary));
+  } else {
+    fallbackCopy(comparisonSummary);
+  }
+}
+
+function fallbackCopy(text) {
+  const box = document.createElement("textarea");
+  box.value = text;
+  document.body.appendChild(box);
+  box.select();
+
+  try {
+    document.execCommand("copy");
+    alert("比對摘要已複製！");
+  } catch (error) {
+    alert("複製失敗，請手動選取文字。");
+  }
+
+  box.remove();
+}
+
+function clearAll() {
+
+  document.getElementById("nameA").value = "";
+  document.getElementById("nameB").value = "";
+  document.getElementById("wordsA").value = "";
+  document.getElementById("wordsB").value = "";
+
+  document.getElementById("summary").textContent =
+    "輸入兩份教材的生詞後，按下「開始比對教材」。";
+
+  document.getElementById("resultA").textContent = "";
+  document.getElementById("resultB").textContent = "";
+  document.getElementById("resultCommon").textContent = "";
+
+  document.getElementById("wordTable").innerHTML =
+    '<tr><td colspan="4">比對完成後，生詞會顯示在這裡。</td></tr>';
+
+  comparisonData = [];
+  comparisonSummary = "";
+}
+
+</script>
+
+</body>
+</html>
