@@ -13,39 +13,150 @@
 
 body {
   margin: 0;
-  font-family: "Microsoft JhengHei", sans-serif;
-  background: #f7f2ff;
-  color: #413653;
+  font-family: "Microsoft JhengHei", Arial, sans-serif;
+  background: #f8f5fc;
+  color: #443b55;
 }
 
-header {
-  background: linear-gradient(135deg, #9b83c8, #c5a9e8);
-  color: white;
-  text-align: center;
-  padding: 35px 15px;
+/* 專屬封面 */
+.hero {
+  background:
+    radial-gradient(circle at 85% 15%, #fff0f8, transparent 28%),
+    linear-gradient(125deg, #e8dcfa, #d9c8f2 55%, #f7e7f4);
+  padding: 45px 7%;
+  overflow: hidden;
 }
 
-header h1 {
-  margin: 0 0 10px;
-  font-size: 27px;
+.hero-inner {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 25px;
 }
 
-header p {
-  margin: 0;
+.hero-label {
+  display: inline-block;
+  background: #ffffffbd;
+  color: #805fa8;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
 }
 
+.hero h1 {
+  font-size: 34px;
+  line-height: 1.4;
+  color: #4d3969;
+  margin: 0 0 14px;
+}
+
+.hero p {
+  color: #6d5a80;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.hero-tags span {
+  background: #ffffffc9;
+  color: #7655a5;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+/* 封面視覺 */
+.hero-picture {
+  height: 230px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.visual-card {
+  width: 175px;
+  height: 155px;
+  background: linear-gradient(145deg, #fff, #f8eafb);
+  border-radius: 25px;
+  box-shadow: 0 18px 35px #7655a52b;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transform: rotate(-5deg);
+}
+
+.visual-card .camera {
+  font-size: 55px;
+}
+
+.visual-card strong {
+  color: #7655a5;
+  margin-top: 6px;
+}
+
+.float-card {
+  position: absolute;
+  background: white;
+  padding: 13px 15px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px #7655a52b;
+  font-size: 23px;
+}
+
+.float-card small {
+  display: block;
+  font-size: 11px;
+  color: #8665b5;
+  margin-top: 4px;
+}
+
+.float-one {
+  left: 0;
+  top: 12px;
+}
+
+.float-two {
+  right: 0;
+  bottom: 12px;
+}
+
+/* 主要內容 */
 main {
   width: 90%;
-  max-width: 800px;
-  margin: 28px auto;
+  max-width: 850px;
+  margin: 30px auto;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #7655a5;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back:hover {
+  text-decoration: underline;
 }
 
 .panel {
   background: white;
-  padding: 25px;
-  border-radius: 16px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 15px #6b53851a;
+  padding: 27px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 20px #6b538512;
 }
 
 h2 {
@@ -53,93 +164,165 @@ h2 {
   margin-top: 0;
 }
 
+.description {
+  color: #81758e;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
 label {
   display: block;
-  margin: 16px 0 7px;
+  margin: 17px 0 7px;
   font-weight: bold;
 }
 
 input, select, textarea {
   width: 100%;
   padding: 12px;
-  border: 1px solid #d8cce9;
-  border-radius: 9px;
+  border: 1px solid #ded2ed;
+  border-radius: 10px;
   font-size: 15px;
   font-family: inherit;
+  background: #fdfcff;
+  color: #443b55;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #c8afe8;
+  border-color: #a88acc;
 }
 
 textarea {
-  min-height: 90px;
+  min-height: 100px;
   resize: vertical;
 }
 
 button {
   border: none;
-  border-radius: 9px;
+  border-radius: 10px;
   padding: 12px 20px;
-  margin-top: 15px;
-  background: #8665b5;
+  margin-top: 17px;
+  background: #8968b6;
   color: white;
   font-size: 15px;
   cursor: pointer;
+  transition: 0.2s;
 }
 
 button:hover {
   background: #6e4d9c;
+  transform: translateY(-1px);
 }
 
 .secondary {
-  background: #a99ab9;
+  background: #aaa0b7;
   margin-left: 8px;
+}
+
+.secondary:hover {
+  background: #877b96;
 }
 
 .result-box {
   background: #fcfaff;
   border: 1px solid #e5dbf2;
-  border-radius: 10px;
-  padding: 15px;
-  margin-top: 12px;
-  line-height: 1.8;
+  border-radius: 12px;
+  padding: 18px;
+  line-height: 1.9;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.back {
-  display: inline-block;
-  color: #7655a5;
-  text-decoration: none;
-  margin-bottom: 18px;
+#imagePrompt, #videoPrompt {
+  min-height: 280px;
+  line-height: 1.8;
 }
 
-.note {
-  color: #796d88;
-  font-size: 14px;
-  line-height: 1.7;
+footer {
+  text-align: center;
+  color: #9488a1;
+  padding: 20px;
+  font-size: 13px;
 }
 
-.status {
-  font-weight: bold;
-  color: #7655a5;
-}
+@media(max-width: 650px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
 
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .hero-picture {
+    height: 190px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<header>
-  <h1>生詞示意圖片／影片提示詞生成器</h1>
-  <p>輸入華語生詞，產生適合教學使用的圖片與影片提示詞</p>
-</header>
+<!-- 封面 -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <div>
+      <span class="hero-label">CHINESE VISUAL LEARNING TOOL</span>
+
+      <h1>生詞示意圖片<br>／影片提示詞生成器</h1>
+
+      <p>
+        輸入華語生詞與例句，
+        分析適合的視覺呈現方式，
+        快速產生圖片與影片生成提示詞。
+      </p>
+
+      <div class="hero-tags">
+        <span>📷 圖片設計</span>
+        <span>🎬 影片情境</span>
+        <span>✨ AI 提示詞</span>
+      </div>
+    </div>
+
+    <div class="hero-picture">
+
+      <div class="float-card float-one">
+        🖼️
+        <small>Image</small>
+      </div>
+
+      <div class="visual-card">
+        <div class="camera">📸</div>
+        <strong>Visual Learning</strong>
+      </div>
+
+      <div class="float-card float-two">
+        ▶️
+        <small>Video</small>
+      </div>
+
+    </div>
+
+  </div>
+</section>
 
 <main>
 
-  <a class="back" href="index.html">← 回到首頁</a>
+  <a class="back" href="index.html">← 回到工具首頁</a>
 
   <section class="panel">
     <h2>一、輸入生詞資料</h2>
 
-    <label for="word">生詞</label>
+    <p class="description">
+      填寫生詞、詞義與例句，讓系統初步判斷適合的示意方式。
+    </p>
+
+    <label for="word">生詞名稱 *</label>
     <input id="word" placeholder="例如：跑步">
 
     <label for="level">學習者程度</label>
@@ -149,18 +332,22 @@ button:hover {
       <option value="高級">高級</option>
     </select>
 
-    <label for="meaning">生詞意思</label>
-    <textarea id="meaning" placeholder="例如：用腳快速向前移動，是一種運動。"></textarea>
+    <label for="meaning">生詞意思 *</label>
+    <textarea id="meaning"
+      placeholder="例如：用腳快速向前移動，是一種運動。"></textarea>
 
-    <label for="example">參考例句</label>
-    <textarea id="example" placeholder="例如：我每天早上去公園跑步。"></textarea>
+    <label for="example">參考例句 *</label>
+    <textarea id="example"
+      placeholder="例如：我每天早上去公園跑步。"></textarea>
 
     <label for="scene">希望呈現的情境（選填）</label>
-    <input id="scene" placeholder="例如：公園裡有人正在運動">
+    <input id="scene"
+      placeholder="例如：公園裡有人正在運動">
 
     <button type="button" onclick="generatePrompts()">
-      分析並產生提示詞
+      ✨ 分析並產生提示詞
     </button>
+
     <button type="button" class="secondary" onclick="clearForm()">
       清除內容
     </button>
@@ -168,44 +355,69 @@ button:hover {
 
   <section class="panel">
     <h2>二、圖片／影片適合度分析</h2>
+
+    <p class="description">
+      系統會根據預設詞語類別，提供初步的視覺教學建議。
+    </p>
+
     <div id="judgment" class="result-box">
-      輸入生詞資料後，按下「分析並產生提示詞」，這裡會顯示分析結果。
+      請先輸入生詞資料，再按下分析按鈕。
     </div>
   </section>
 
   <section class="panel">
     <h2>三、圖片生成提示詞</h2>
-    <p class="note">可以複製下方提示詞，交給 AI 圖片生成工具使用。</p>
-    <textarea id="imagePrompt" readonly placeholder="圖片提示詞會顯示在這裡……"></textarea>
+
+    <p class="description">
+      複製提示詞，交給 AI 圖片生成工具使用。
+    </p>
+
+    <textarea id="imagePrompt" readonly
+      placeholder="圖片提示詞會顯示在這裡……"></textarea>
+
     <button type="button" onclick="copyText('imagePrompt')">
-      複製圖片提示詞
+      📋 複製圖片提示詞
     </button>
   </section>
 
   <section class="panel">
     <h2>四、影片生成提示詞</h2>
-    <p class="note">可以複製下方提示詞，交給 AI 影片生成工具使用。</p>
-    <textarea id="videoPrompt" readonly placeholder="影片提示詞會顯示在這裡……"></textarea>
+
+    <p class="description">
+      複製提示詞，交給 AI 影片生成工具使用。
+    </p>
+
+    <textarea id="videoPrompt" readonly
+      placeholder="影片提示詞會顯示在這裡……"></textarea>
+
     <button type="button" onclick="copyText('videoPrompt')">
-      複製影片提示詞
+      📋 複製影片提示詞
     </button>
   </section>
 
   <section class="panel">
     <h2>五、使用說明</h2>
-    <p class="note">
-      1. 輸入生詞、意思和例句。<br>
-      2. 按下分析按鈕。<br>
-      3. 查看圖片或影片的適合度判斷。<br>
-      4. 複製提示詞，交給 AI 圖片或影片工具使用。
+
+    <p class="description">
+      ① 輸入生詞、意思及例句。<br>
+      ② 選擇學習者程度。<br>
+      ③ 按下「分析並產生提示詞」。<br>
+      ④ 查看圖片與影片適合度分析。<br>
+      ⑤ 複製提示詞，交給 AI 圖片或影片工具使用。
     </p>
-    <p class="note">
-      注意：目前的適合度分析是依照預設詞語和動作詞進行初步判斷，
-      尚未連接真正的 AI 模型。產生的內容是提示詞，不是圖片或影片本身。
+
+    <p class="description">
+      注意：目前的適合度分析是依照預設詞語類別進行初步判斷，
+      尚未連接真正的 AI 模型。工具產生的是提示詞，
+      不是圖片或影片本身。
     </p>
   </section>
 
 </main>
+
+<footer>
+  Chinese Teaching Toolkit ｜ 華語教學輔助工具
+</footer>
 
 <script>
 
@@ -222,7 +434,6 @@ function generatePrompts() {
     return;
   }
 
-  // 常見抽象詞語：通常不容易只靠單張圖片直接表達
   const abstractWords = [
     "因為", "所以", "但是", "如果", "雖然",
     "覺得", "認為", "希望", "可能", "應該",
@@ -232,7 +443,6 @@ function generatePrompts() {
     "打算", "比較"
   ];
 
-  // 常見動作詞語：可以考慮使用影片呈現動作過程
   const actionWords = [
     "跑步", "走路", "跳舞", "游泳", "吃飯",
     "喝水", "唱歌", "跳", "跑", "走",
@@ -264,10 +474,10 @@ function generatePrompts() {
       "影片建議：可以用簡短的生活對話或情境演出呈現。";
 
     imageAdvice =
-      "可以使用生活情境或人物互動，輔助學生理解這個詞語。";
+      "使用生活情境或人物互動，輔助學生理解這個詞語。";
 
     videoAdvice =
-      "建議使用人物對話或生活情境，讓學生從上下文理解詞語。";
+      "使用人物對話或生活情境，讓學生從上下文理解詞語。";
 
   } else if (isAction) {
 
@@ -347,6 +557,11 @@ ${videoAdvice}
 
   document.getElementById("imagePrompt").value = imageText;
   document.getElementById("videoPrompt").value = videoText;
+
+  document.getElementById("judgment").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
 
 function copyText(id) {
@@ -361,14 +576,27 @@ function copyText(id) {
   box.select();
   box.setSelectionRange(0, box.value.length);
 
-  navigator.clipboard.writeText(box.value)
-    .then(() => {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(box.value)
+      .then(() => alert("提示詞已成功複製！"))
+      .catch(() => fallbackCopy(box));
+  } else {
+    fallbackCopy(box);
+  }
+}
+
+function fallbackCopy(box) {
+  try {
+    const success = document.execCommand("copy");
+
+    if (success) {
       alert("提示詞已成功複製！");
-    })
-    .catch(() => {
-      document.execCommand("copy");
-      alert("請確認提示詞是否已複製。");
-    });
+    } else {
+      alert("複製失敗，請手動選取提示詞。");
+    }
+  } catch (error) {
+    alert("複製失敗，請手動選取提示詞。");
+  }
 }
 
 function clearForm() {
@@ -380,7 +608,7 @@ function clearForm() {
   document.getElementById("level").value = "初級";
 
   document.getElementById("judgment").textContent =
-    "輸入生詞資料後，按下「分析並產生提示詞」，這裡會顯示分析結果。";
+    "請先輸入生詞資料，再按下分析按鈕。";
 
   document.getElementById("imagePrompt").value = "";
   document.getElementById("videoPrompt").value = "";
