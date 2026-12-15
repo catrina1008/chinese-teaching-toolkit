@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生詞簡報提示詞生成器</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", Arial, sans-serif;
+    background: #f7f5fc;
+    color: #443b55;
+}
+header {
+    background: white;
+    padding: 18px 7%;
+    box-shadow: 0 2px 12px #ddd5ed;
+}
+header a {
+    color: #7656a8;
+    text-decoration: none;
+    font-weight: bold;
+}
+main {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+.panel {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 3px 14px #e8e1f1;
+}
+h1, h2 { color: #7656a8; }
+label {
+    display: block;
+    margin-top: 16px;
+    font-weight: bold;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #d8cee8;
+    border-radius: 9px;
+    font-size: 15px;
+}
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    margin-top: 18px;
+    background: #8064b5;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+button:hover { background: #67469c; }
+.result {
+    background: #f8f5ff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.note {
+    color: #776b89;
+    line-height: 1.8;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <a href="index.html">← 返回華語 AI 備課小幫手首頁</a>
+</header>
+
+<main>
+<div class="panel">
+    <h1>📚 生詞簡報提示詞生成器</h1>
+    <p class="note">
+        輸入生詞資料，自動整理成適合華語教師使用的簡報製作提示詞。
+    </p>
+
+    <label>華語生詞</label>
+    <input id="word" placeholder="例如：圖書館">
+
+    <label>學生程度</label>
+    <select id="level">
+        <option>初級</option>
+        <option>中級</option>
+        <option>高級</option>
+    </select>
+
+    <label>注音</label>
+    <input id="zhuyin" placeholder="例如：ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ">
+
+    <label>詞性</label>
+    <select id="part">
+        <option>名詞</option>
+        <option>動詞</option>
+        <option>形容詞</option>
+        <option>副詞</option>
+        <option>其他</option>
+    </select>
+
+    <label>英文翻譯</label>
+    <input id="translation" placeholder="例如：Library">
+
+    <label>希望使用的生活情境</label>
+    <input id="context" placeholder="例如：學生在圖書館借書">
+
+    <button onclick="generatePrompt()">產生簡報提示詞</button>
+
+    <div id="result" class="result">
+        產生的簡報提示詞會顯示在這裡。
+    </div>
+
+    <button onclick="copyPrompt()">複製提示詞</button>
+</div>
+</main>
+
+<script>
+let currentPrompt = "";
+
+function generatePrompt() {
+    const word = document.getElementById("word").value.trim();
+    const level = document.getElementById("level").value;
+    const zhuyin = document.getElementById("zhuyin").value.trim();
+    const part = document.getElementById("part").value;
+    const translation = document.getElementById("translation").value.trim();
+    const context = document.getElementById("context").value.trim();
+
+    if (!word) {
+        alert("請先輸入華語生詞！");
+        return;
+    }
+
+    currentPrompt =
+`請幫我製作一份華語生詞教學簡報。
+
+【教學資料】
+生詞：${word}
+學生程度：${level}
+注音：${zhuyin || "請補充"}
+詞性：${part}
+英文翻譯：${translation || "請補充"}
+生活情境：${context || "請自行設計適合的生活情境"}
+
+【簡報內容要求】
+1. 第一頁：介紹生詞及注音。
+2. 第二頁：說明生詞意思及詞性。
+3. 第三頁：提供簡單易懂的例句。
+4. 第四頁：設計生活情境，幫助學生理解生詞。
+5. 第五頁：設計簡單的課堂練習。
+
+請使用符合${level}學生程度的詞彙，
+內容清楚、簡單，適合華語課堂教學。
+請避免使用超出學生程度的生詞。`;
+
+    document.getElementById("result").innerText =
+        "【生詞簡報製作提示詞】\n\n" + currentPrompt;
+}
+
+function copyPrompt() {
+    if (!currentPrompt) {
+        alert("請先產生提示詞！");
+        return;
+    }
+
+    navigator.clipboard.writeText(currentPrompt)
+        .then(() => alert("提示詞已複製！"))
+        .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+
+</body>
+</html>
