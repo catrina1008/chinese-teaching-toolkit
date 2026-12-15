@@ -72,6 +72,127 @@ button:hover { background: #67469c; }
     color: #776b89;
     line-height: 1.8;
 }
+
+/* ===== 專屬封面設計 ===== */
+.tool-cover {
+  background:
+    radial-gradient(circle at 85% 20%, #fce8fa 0, transparent 30%),
+    linear-gradient(120deg, #e9ddfa, #d8c8f1 55%, #f8e6f3);
+  padding: 42px 24px;
+  color: #49375f;
+  overflow: hidden;
+}
+
+.cover-inner {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 28px;
+  text-align: left;
+}
+
+.cover-kicker {
+  display: inline-block;
+  background: #ffffffa6;
+  border: 1px solid #ffffff;
+  border-radius: 30px;
+  padding: 7px 14px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #785a9e;
+  margin-bottom: 15px;
+}
+
+.tool-cover h1 {
+  font-size: 32px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  color: #49375f;
+}
+
+.tool-cover p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0;
+  color: #665575;
+}
+
+.cover-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.cover-tags span {
+  background: #ffffffb8;
+  color: #7655a5;
+  border-radius: 20px;
+  padding: 7px 13px;
+  font-size: 13px;
+}
+
+.cover-visual {
+  min-height: 190px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-book {
+  width: 155px;
+  height: 145px;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #fff, #f9eafa);
+  box-shadow: 0 15px 30px #8062a52b;
+  display: grid;
+  place-items: center;
+  font-size: 72px;
+  transform: rotate(-7deg);
+}
+
+.cover-float {
+  position: absolute;
+  background: #ffffffed;
+  border-radius: 15px;
+  padding: 12px 15px;
+  box-shadow: 0 8px 18px #8062a520;
+  font-size: 22px;
+}
+
+.cover-float small {
+  display: block;
+  font-size: 11px;
+  color: #785a9e;
+  margin-top: 3px;
+}
+
+.cover-float-left {
+  left: 0;
+  top: 10px;
+}
+
+.cover-float-right {
+  right: 0;
+  bottom: 10px;
+}
+
+@media (max-width: 650px) {
+  .cover-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-cover h1 {
+    font-size: 25px;
+  }
+
+  .cover-visual {
+    min-height: 165px;
+  }
+}
 </style>
 </head>
 <body>
