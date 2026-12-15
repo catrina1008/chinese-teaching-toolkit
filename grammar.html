@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>語法點簡報製作提示詞生成器</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #f7f2ff;
+  color: #413653;
+}
+header {
+  background: linear-gradient(135deg, #9b83c8, #c5a9e8);
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+header h1 { margin: 0 0 10px; font-size: 27px; }
+header p { margin: 0; }
+main {
+  width: 90%;
+  max-width: 760px;
+  margin: 28px auto;
+}
+.panel {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px #6b53851a;
+}
+h2 { color: #7655a5; margin-top: 0; }
+label {
+  display: block;
+  margin: 16px 0 7px;
+  font-weight: bold;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d8cce9;
+  border-radius: 9px;
+  font-size: 15px;
+  font-family: inherit;
+}
+textarea { min-height: 95px; resize: vertical; }
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 20px;
+  margin-top: 17px;
+  background: #8665b5;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover { background: #6e4d9c; }
+.secondary { background: #a99ab9; margin-left: 8px; }
+#result {
+  min-height: 300px;
+  background: #fcfaff;
+  line-height: 1.7;
+}
+.back {
+  display: inline-block;
+  color: #7655a5;
+  text-decoration: none;
+  margin-bottom: 18px;
+}
+.note { color: #796d88; font-size: 14px; }
+</style>
+</head>
+
+<body>
+<header>
+  <h1>語法點簡報製作提示詞生成器</h1>
+  <p>輸入華語語法資訊，快速產生簡報製作提示詞</p>
+</header>
+
+<main>
+  <a class="back" href="index.html">← 回到首頁</a>
+
+  <section class="panel">
+    <h2>一、輸入語法資料</h2>
+
+    <label for="grammar">語法點名稱</label>
+    <input id="grammar" placeholder="例如：因為……所以……">
+
+    <label for="level">學習者程度</label>
+    <select id="level">
+      <option value="初級">初級</option>
+      <option value="中級">中級</option>
+      <option value="高級">高級</option>
+    </select>
+
+    <label for="goal">本次教學目標</label>
+    <input id="goal" placeholder="例如：學生能使用因為……所以……說明原因和結果">
+
+    <label for="explanation">語法意思或使用規則</label>
+    <textarea id="explanation" placeholder="請輸入語法的基本意思、句型結構或使用情境"></textarea>
+
+    <label for="examples">例句（每行一個例句）</label>
+    <textarea id="examples" placeholder="因為今天下雨，所以我沒有出門。&#10;因為他很努力，所以考試成績很好。"></textarea>
+
+    <label for="difficulty">學生可能遇到的困難</label>
+    <textarea id="difficulty" placeholder="例如：容易忘記在句子中加入「所以」"></textarea>
+
+    <button type="button" onclick="generatePrompt()">產生簡報提示詞</button>
+  </section>
+
+  <section class="panel">
+    <h2>二、生成的簡報提示詞</h2>
+    <p class="note">完成後可以複製提示詞，再交給 AI 協助製作簡報。</p>
+    <textarea id="result" readonly placeholder="產生的提示詞會顯示在這裡……"></textarea>
+    <button type="button" onclick="copyPrompt()">複製提示詞</button>
+    <button type="button" class="secondary" onclick="clearForm()">清除內容</button>
+  </section>
+</main>
+
+<script>
+function generatePrompt() {
+  const grammar = document.getElementById("grammar").value.trim();
+  const level = document.getElementById("level").value;
+  const goal = document.getElementById("goal").value.trim();
+  const explanation = document.getElementById("explanation").value.trim();
+  const examples = document.getElementById("examples").value.trim();
+  const difficulty = document.getElementById("difficulty").value.trim();
+
+  if (!grammar || !goal || !examples) {
+    alert("請至少填寫語法點、教學目標和例句！");
+    return;
+  }
+
+  const prompt = `你是一位專業的華語教師，請協助我設計一份華語語法教學簡報。
+
+【一、基本資料】
+語法點：${grammar}
+學習者程度：${level}
+教學目標：${goal}
+
+【二、語法說明】
+${explanation || "請根據語法點提供正確、簡單的說明。"}
+
+【三、參考例句】
+${examples}
+
+【四、學生可能遇到的困難】
+${difficulty || "請分析學生可能出現的常見錯誤。"}
+
+【五、簡報製作要求】
+請設計一份適合 ${level} 程度華語學習者的教學簡報，共 8 張投影片：
+
+第1張：簡報標題與學習目標。
+第2張：語法的意思與使用情境。
+第3張：語法句型結構與基本規則。
+第4張：簡單例句與句子解析。
+第5張：更多生活化例句。
+第6張：常見錯誤與修正方式。
+第7張：學生互動練習。
+第8張：重點整理與課堂小測驗。
+
+請注意：
+1. 使用符合 ${level} 學習者程度的簡單詞彙。
+2. 每張投影片提供標題及清楚的內容。
+3. 例句要自然、正確，符合真實生活情境。
+4. 加入圖片或情境圖的設計建議。
+5. 練習題要附上正確答案與簡短解釋。
+6. 不要加入與本次語法無關的內容。
+7. 若提供的語法資訊有不清楚之處，請先指出，不要自行編造規則。
+
+請依照以上條件，輸出完整的 8 張投影片內容。`;
+
+  document.getElementById("result").value = prompt;
+}
+
+function copyPrompt() {
+  const result = document.getElementById("result");
+
+  if (!result.value.trim()) {
+    alert("請先產生簡報提示詞！");
+    return;
+  }
+
+  result.select();
+  result.setSelectionRange(0, result.value.length);
+
+  navigator.clipboard.writeText(result.value)
+    .then(() => alert("提示詞已成功複製！"))
+    .catch(() => {
+      document.execCommand("copy");
+      alert("請確認提示詞是否已複製。");
+    });
+}
+
+function clearForm() {
+  document.getElementById("grammar").value = "";
+  document.getElementById("goal").value = "";
+  document.getElementById("explanation").value = "";
+  document.getElementById("examples").value = "";
+  document.getElementById("difficulty").value = "";
+  document.getElementById("result").value = "";
+  document.getElementById("level").value = "初級";
+}
+</script>
+</body>
+</html>
