@@ -13,7 +13,7 @@
 
 body {
   margin: 0;
-  font-family: "Microsoft JhengHei", sans-serif;
+  font-family: "Microsoft JhengHei", Arial, sans-serif;
   background: #f8f5fc;
   color: #493b5c;
 }
@@ -52,7 +52,7 @@ body {
   color: #6d5a80;
   font-size: 16px;
   line-height: 1.9;
-  max-width: 650px;
+  max-width: 680px;
   margin: auto;
 }
 
@@ -62,6 +62,17 @@ body {
   letter-spacing: 12px;
 }
 
+.hero-count {
+  display: inline-block;
+  margin-top: 20px;
+  background: #ffffffc9;
+  color: #7655a5;
+  border-radius: 30px;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
 main {
   max-width: 1100px;
   width: 90%;
@@ -69,19 +80,19 @@ main {
 }
 
 .section-heading {
-  text-align: center;
-  margin-bottom: 30px;
+  margin: 42px 0 25px;
 }
 
 .section-heading h2 {
   color: #725294;
-  font-size: 27px;
-  margin-bottom: 10px;
+  font-size: 25px;
+  margin-bottom: 8px;
 }
 
 .section-heading p {
   color: #897d96;
   line-height: 1.7;
+  font-size: 14px;
 }
 
 .tool-grid {
@@ -186,9 +197,19 @@ main {
   background: #6e4d9c;
 }
 
+.category-label {
+  display: inline-block;
+  background: #f0e8f8;
+  color: #8062a5;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
 .guide {
-  margin-top: 35px;
-  padding: 27px;
+  margin-top: 42px;
+  padding: 28px;
   background: white;
   border-radius: 18px;
   box-shadow: 0 5px 20px #6b538512;
@@ -234,6 +255,10 @@ footer {
   main {
     margin: 30px auto;
   }
+
+  .section-heading {
+    margin-top: 35px;
+  }
 }
 </style>
 </head>
@@ -249,13 +274,14 @@ footer {
     <h1>華語教學 AI 備課工具箱</h1>
 
     <p>
-      整合多種華語教學輔助工具，
-      協助教師製作教材、設計活動、整理生詞，
-      讓備課與教學更加便利。
+      整合華語教材設計、語法教學、詞彙學習及語言練習工具，
+      協助教師準備教材，也讓學生能夠自主學習。
     </p>
 
-    <div class="hero-decoration">
-      📚 ✏️ 💜
+    <div class="hero-decoration">📚 ✏️ 💜</div>
+
+    <div class="hero-count">
+      8 個獨立教學工具，一站式使用
     </div>
 
   </div>
@@ -263,9 +289,11 @@ footer {
 
 <main>
 
+  <!-- 第一區：核心備課工具 -->
   <section class="section-heading">
-    <h2>選擇你需要的教學工具</h2>
-    <p>點擊下方卡片，即可進入對應的功能頁面。</p>
+    <span class="category-label">TEACHING PREPARATION</span>
+    <h2>一、華語教師備課工具</h2>
+    <p>幫助教師製作教材、規劃語法教學及設計課堂活動。</p>
   </section>
 
   <section class="tool-grid">
@@ -412,15 +440,122 @@ footer {
 
   </section>
 
+  <!-- 第二區：自主學習工具 -->
+  <section class="section-heading">
+    <span class="category-label">CHINESE LEARNING PRACTICE</span>
+    <h2>二、華語自主學習工具</h2>
+    <p>提供學生句型、閱讀及聽力練習，提升中文能力。</p>
+  </section>
+
+  <section class="tool-grid">
+
+    <!-- 工具六 -->
+    <article class="tool-card">
+
+      <div class="card-top">
+        <div class="card-icon">🧩</div>
+        <div>
+          <div class="card-number">TOOL 06</div>
+          <h3>華語句子重組練習器</h3>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <p>
+          將打亂順序的詞語重新排列，
+          練習中文語序、句型結構和完整造句。
+        </p>
+
+        <div class="card-tags">
+          <span>句子重組</span>
+          <span>語序練習</span>
+          <span>自動批改</span>
+        </div>
+
+        <a class="use-button" href="sentence-practice.html">立即使用 →</a>
+      </div>
+
+    </article>
+
+    <!-- 工具七 -->
+    <article class="tool-card">
+
+      <div class="card-top">
+        <div class="card-icon">📖</div>
+        <div>
+          <div class="card-number">TOOL 07</div>
+          <h3>華語閱讀理解練習器</h3>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <p>
+          提供不同程度的中文短文與理解題目，
+          練習閱讀、擷取資訊及文章理解能力。
+        </p>
+
+        <div class="card-tags">
+          <span>閱讀文章</span>
+          <span>理解測驗</span>
+          <span>答案解析</span>
+        </div>
+
+        <a class="use-button" href="reading-practice.html">立即使用 →</a>
+      </div>
+
+    </article>
+
+    <!-- 工具八 -->
+    <article class="tool-card">
+
+      <div class="card-top">
+        <div class="card-icon">🎧</div>
+        <div>
+          <div class="card-number">TOOL 08</div>
+          <h3>華語聽力練習器</h3>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <p>
+          透過瀏覽器中文語音朗讀，
+          練習理解生活情境與中文聽力內容。
+        </p>
+
+        <div class="card-tags">
+          <span>中文聆聽</span>
+          <span>語速調整</span>
+          <span>聽力測驗</span>
+        </div>
+
+        <a class="use-button" href="listening-practice.html">立即使用 →</a>
+      </div>
+
+    </article>
+
+  </section>
+
+  <!-- 使用說明 -->
   <section class="guide">
     <h2>如何使用這個工具箱？</h2>
 
     <p>
-      ① 根據教學需求，選擇想使用的工具。<br>
-      ② 點擊「立即使用」，進入功能頁面。<br>
-      ③ 輸入需要的資料並操作工具。<br>
-      ④ 查看生成結果，複製、下載或列印教材。<br>
-      ⑤ 將整理好的內容應用在華語課堂教學中。
+      ① 根據教學需求或個人學習目標，選擇合適的工具。<br>
+      ② 點擊卡片上的「立即使用」，進入功能頁面。<br>
+      ③ 輸入資料，依照頁面指示操作。<br>
+      ④ 查看生成結果，使用複製、下載或列印功能。<br>
+      ⑤ 將教材應用在華語教學或自主學習中。
+    </p>
+  </section>
+
+  <section class="guide">
+    <h2>關於本網站</h2>
+
+    <p>
+      本網站以華語教學與學習為核心，
+      整合五項教師備課工具及三項學生自主學習工具。
+      部分功能使用預設題庫、規則判斷或提示詞範本，
+      並非所有工具都已連接即時 AI 模型。
     </p>
   </section>
 
