@@ -1,0 +1,984 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語聽力練習器</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", Arial, sans-serif;
+  background: #f8f5fc;
+  color: #443b55;
+}
+
+/* 專屬封面 */
+.hero {
+  background:
+    radial-gradient(circle at 85% 15%, #fff0f8, transparent 28%),
+    linear-gradient(125deg, #e8dcfa, #d9c8f2 55%, #f7e7f4);
+  padding: 45px 7%;
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 25px;
+}
+
+.hero-label {
+  display: inline-block;
+  background: #ffffffbd;
+  color: #805fa8;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  line-height: 1.4;
+  color: #4d3969;
+  margin: 0 0 14px;
+}
+
+.hero p {
+  color: #6d5a80;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.hero-tags span {
+  background: #ffffffc9;
+  color: #7655a5;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.hero-picture {
+  height: 230px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-card {
+  width: 175px;
+  height: 155px;
+  background: linear-gradient(145deg, #fff, #f8eafb);
+  border-radius: 25px;
+  box-shadow: 0 18px 35px #7655a52b;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transform: rotate(-5deg);
+}
+
+.main-icon {
+  font-size: 55px;
+  margin-bottom: 8px;
+}
+
+.main-card strong {
+  font-size: 22px;
+  color: #7655a5;
+}
+
+.main-card small {
+  color: #8f78a9;
+  margin-top: 6px;
+}
+
+.float-card {
+  position: absolute;
+  background: white;
+  padding: 13px 15px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px #7655a52b;
+  font-size: 23px;
+}
+
+.float-card small {
+  display: block;
+  font-size: 11px;
+  color: #8665b5;
+  margin-top: 4px;
+}
+
+.float-one {
+  left: 0;
+  top: 12px;
+}
+
+.float-two {
+  right: 0;
+  bottom: 12px;
+}
+
+/* 主要內容 */
+main {
+  width: 90%;
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #7655a5;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.panel {
+  background: white;
+  padding: 27px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 20px #6b538512;
+}
+
+h2 {
+  color: #7655a5;
+  margin-top: 0;
+}
+
+.description {
+  color: #81758e;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+label {
+  display: block;
+  margin: 16px 0 7px;
+  font-weight: bold;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ded2ed;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #fdfcff;
+  color: #443b55;
+}
+
+select:focus {
+  outline: 2px solid #c8afe8;
+}
+
+.audio-box {
+  background: linear-gradient(120deg, #f5effc, #fff5fb);
+  border: 1px solid #e7dbf2;
+  border-radius: 15px;
+  padding: 22px;
+  margin-top: 18px;
+  text-align: center;
+}
+
+.audio-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.audio-box h3 {
+  color: #7655a5;
+  margin: 5px 0 10px;
+}
+
+.audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  background: #8968b6;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #6e4d9c;
+  transform: translateY(-1px);
+}
+
+button.secondary {
+  background: #aaa0b7;
+}
+
+button.secondary:hover {
+  background: #877b96;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.rate-control {
+  max-width: 230px;
+  margin: 18px auto 0;
+  text-align: left;
+}
+
+.rate-control label {
+  margin-top: 0;
+  color: #7655a5;
+}
+
+.status {
+  background: #f7f2ff;
+  color: #725294;
+  border-radius: 10px;
+  padding: 13px;
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.transcript {
+  display: none;
+  background: #fcfaff;
+  border: 1px solid #e5dbf2;
+  border-radius: 12px;
+  padding: 20px;
+  line-height: 2;
+  margin-top: 18px;
+}
+
+.transcript.visible {
+  display: block;
+}
+
+.question-card {
+  border: 1px solid #e8def2;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 17px;
+}
+
+.question-card h3 {
+  font-size: 16px;
+  color: #604583;
+  line-height: 1.7;
+  margin-top: 0;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px solid #eee6f5;
+  border-radius: 9px;
+  margin-top: 9px;
+  cursor: pointer;
+  line-height: 1.6;
+}
+
+.choice:hover {
+  background: #f8f3fc;
+}
+
+.choice input {
+  width: 17px;
+  height: 17px;
+  accent-color: #8968b6;
+  flex-shrink: 0;
+}
+
+.choice.correct {
+  background: #eaf7ed;
+  border-color: #9dd2a9;
+}
+
+.choice.incorrect {
+  background: #fff0ef;
+  border-color: #e9b6b1;
+}
+
+.feedback {
+  display: none;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #f7f2ff;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.feedback.visible {
+  display: block;
+}
+
+.score-box {
+  background: linear-gradient(120deg, #eee5fa, #f9eafa);
+  border-radius: 13px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #7655a5;
+}
+
+.score-box strong {
+  display: block;
+  font-size: 32px;
+  margin-top: 5px;
+}
+
+.result-box {
+  display: none;
+  background: #f7f2ff;
+  padding: 20px;
+  border-radius: 12px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+.result-box.visible {
+  display: block;
+}
+
+footer {
+  text-align: center;
+  color: #9488a1;
+  padding: 20px;
+  font-size: 13px;
+}
+
+@media(max-width: 650px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .hero-picture {
+    height: 190px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 封面 -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <div>
+      <span class="hero-label">CHINESE LISTENING PRACTICE</span>
+
+      <h1>華語聽力<br>練習器</h1>
+
+      <p>
+        透過中文語音聆聽生活情境，
+        練習理解對話與文章內容，
+        提升華語聽力能力。
+      </p>
+
+      <div class="hero-tags">
+        <span>🎧 聽力練習</span>
+        <span>🔊 中文朗讀</span>
+        <span>✅ 理解測驗</span>
+      </div>
+    </div>
+
+    <div class="hero-picture">
+
+      <div class="float-card float-one">
+        🔊
+        <small>Listen</small>
+      </div>
+
+      <div class="main-card">
+        <div class="main-icon">🎧</div>
+        <strong>聽力教室</strong>
+        <small>Let's Listen!</small>
+      </div>
+
+      <div class="float-card float-two">
+        💬
+        <small>Understand</small>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<main>
+
+<a class="back" href="index.html">← 回到工具首頁</a>
+
+<section class="panel">
+
+  <h2>一、選擇聽力程度</h2>
+
+  <p class="description">
+    依照自己的中文程度選擇聽力內容，
+    每個程度都有一段短文和三道理解題。
+  </p>
+
+  <label for="level">學習者程度</label>
+
+  <select id="level">
+    <option value="初級">初級</option>
+    <option value="中級">中級</option>
+    <option value="高級">高級</option>
+  </select>
+
+</section>
+
+<section class="panel">
+
+  <h2>二、中文聽力播放</h2>
+
+  <p class="description">
+    按下播放按鈕，聆聽中文內容。
+    可以重複播放，也可以調整語速。
+  </p>
+
+  <div class="audio-box">
+
+    <div class="audio-icon">🎧</div>
+
+    <h3 id="audioTitle">小美的早晨</h3>
+
+    <p class="description">
+      請仔細聆聽，記住文章中的人物、時間和事情。
+    </p>
+
+    <div class="audio-controls">
+
+      <button type="button" onclick="playAudio()">
+        ▶ 播放聽力
+      </button>
+
+      <button type="button" class="secondary" onclick="stopAudio()">
+        ■ 停止播放
+      </button>
+
+      <button type="button" class="secondary" onclick="showTranscript()">
+        顯示聽力文字
+      </button>
+
+    </div>
+
+    <div class="rate-control">
+      <label for="rate">調整語速</label>
+      <select id="rate">
+        <option value="0.8">慢速 0.8 倍</option>
+        <option value="1" selected>正常 1 倍</option>
+        <option value="1.2">稍快 1.2 倍</option>
+      </select>
+    </div>
+
+    <div id="audioStatus" class="status" aria-live="polite">
+      請按下播放按鈕開始聆聽。
+    </div>
+
+  </div>
+
+  <div id="transcript" class="transcript">
+    <strong>聽力文字：</strong>
+    <p id="transcriptText"></p>
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <h2>三、聽力理解測驗</h2>
+
+  <div class="score-box">
+    本次答對題數
+    <strong id="score">0 / 3</strong>
+  </div>
+
+  <p class="description">
+    聽完內容後，選出每一題最適合的答案。
+    全部作答後按下提交答案。
+  </p>
+
+  <div id="questions"></div>
+
+  <button type="button" id="checkButton" onclick="checkAnswers()">
+    ✅ 提交答案
+  </button>
+
+  <button type="button" class="secondary" onclick="resetQuiz()">
+    重新作答
+  </button>
+
+  <div id="result" class="result-box" aria-live="polite"></div>
+
+</section>
+
+<section class="panel">
+
+  <h2>四、聽力學習小提醒</h2>
+
+  <p class="description">
+    ① 第一次聆聽時，先了解整段內容。<br>
+    ② 第二次聆聽時，注意人物、時間和地點。<br>
+    ③ 不懂的地方可以調整語速，再聽一次。<br>
+    ④ 作答時回想聽到的重要資訊。<br>
+    ⑤ 完成後可以顯示聽力文字，檢查自己的理解。
+  </p>
+
+  <p class="description">
+    注意：本工具使用瀏覽器內建的中文語音朗讀功能，
+    實際聲音和可選語音依裝置及瀏覽器而有所不同。
+  </p>
+
+</section>
+
+</main>
+
+<footer>
+  Chinese Teaching Toolkit ｜ 華語教學輔助工具
+</footer>
+
+<script>
+
+/* 聽力文章與題目 */
+const listeningData = {
+
+  初級: {
+    title: "小美的早晨",
+
+    text:
+      "今天是星期一。小美早上七點起床，先刷牙洗臉，然後吃早餐。八點，她搭公車去學校。上午她有兩堂中文課，中午和同學一起吃飯。下午三點下課以後，她去圖書館看書，五點才回家。",
+
+    questions: [
+      {
+        question: "小美早上幾點起床？",
+        options: ["六點", "七點", "八點"],
+        answer: 1,
+        explanation: "聽力內容提到，小美早上七點起床。"
+      },
+      {
+        question: "小美怎麼去學校？",
+        options: ["搭公車", "走路", "騎腳踏車"],
+        answer: 0,
+        explanation: "聽力內容提到，她八點搭公車去學校。"
+      },
+      {
+        question: "小美下課後去哪裡？",
+        options: ["餐廳", "公園", "圖書館"],
+        answer: 2,
+        explanation: "她下午三點下課後去圖書館看書。"
+      }
+    ]
+  },
+
+  中級: {
+    title: "阿明的週末計畫",
+
+    text:
+      "阿明平常從星期一到星期五都要上課，所以他很期待週末。這個星期六，他打算和朋友一起去博物館參觀。朋友早上九點先到捷運站等他，兩個人再一起搭車過去。參觀結束後，他們想找一家餐廳吃午餐。星期天下午，阿明沒有安排活動，因為他想在家完成作業，並且準備下星期的報告。",
+
+    questions: [
+      {
+        question: "阿明為什麼很期待週末？",
+        options: [
+          "因為週末不用上課",
+          "因為他要去工作",
+          "因為他要考試"
+        ],
+        answer: 0,
+        explanation: "阿明星期一到星期五都要上課，所以期待週末休息和安排活動。"
+      },
+      {
+        question: "朋友星期六早上幾點等阿明？",
+        options: ["八點", "九點", "十點"],
+        answer: 1,
+        explanation: "聽力內容提到朋友早上九點在捷運站等他。"
+      },
+      {
+        question: "阿明星期天下午打算做什麼？",
+        options: [
+          "去博物館",
+          "和朋友吃飯",
+          "完成作業並準備報告"
+        ],
+        answer: 2,
+        explanation: "他星期天下午想在家完成作業和準備報告。"
+      }
+    ]
+  },
+
+  高級: {
+    title: "城市生活與大眾運輸",
+
+    text:
+      "近年來，許多城市開始鼓勵居民使用大眾運輸工具，希望減少交通壅塞和空氣污染。與開車相比，搭乘公車或捷運不但可以降低私人車輛的使用量，也能減少尋找停車位的時間。然而，大眾運輸系統仍然面臨一些挑戰，例如部分地區班次不夠密集，或是轉乘方式不夠方便。因此，改善交通路線、增加班次，以及提供清楚的交通資訊，都是提升大眾運輸使用率的重要方法。除了政府的規劃，居民也可以依照自己的需求，選擇更適合的交通方式。",
+
+    questions: [
+      {
+        question: "城市鼓勵使用大眾運輸的主要原因是什麼？",
+        options: [
+          "增加私人汽車數量",
+          "減少交通壅塞和空氣污染",
+          "讓所有居民住在市中心"
+        ],
+        answer: 1,
+        explanation: "文章第一句指出，鼓勵使用大眾運輸是希望減少交通壅塞和空氣污染。"
+      },
+      {
+        question: "文章提到大眾運輸面臨哪一項挑戰？",
+        options: [
+          "部分地區班次不夠密集",
+          "所有交通工具都太昂貴",
+          "沒有任何交通路線"
+        ],
+        answer: 0,
+        explanation: "文章指出部分地區的班次不夠密集，轉乘也可能不方便。"
+      },
+      {
+        question: "作者認為如何提升大眾運輸使用率？",
+        options: [
+          "減少交通資訊",
+          "取消所有公車路線",
+          "改善路線、增加班次並提供清楚資訊"
+        ],
+        answer: 2,
+        explanation: "文章中提出改善交通路線、增加班次和提供清楚資訊等方式。"
+      }
+    ]
+  }
+
+};
+
+let currentLevel = "初級";
+let submitted = false;
+let utterance = null;
+
+/* 讀取目前程度的內容 */
+function getCurrentData() {
+  return listeningData[currentLevel];
+}
+
+/* 載入聽力文章與題目 */
+function loadListening() {
+
+  stopAudio();
+
+  currentLevel = document.getElementById("level").value;
+
+  const data = getCurrentData();
+
+  document.getElementById("audioTitle").textContent =
+    data.title;
+
+  document.getElementById("transcriptText").textContent =
+    data.text;
+
+  document.getElementById("transcript").className =
+    "transcript";
+
+  document.getElementById("audioStatus").textContent =
+    "請按下播放按鈕開始聆聽。";
+
+  document.getElementById("score").textContent = "0 / 3";
+
+  document.getElementById("result").className =
+    "result-box";
+
+  document.getElementById("result").textContent = "";
+
+  submitted = false;
+
+  document.getElementById("checkButton").disabled = false;
+
+  renderQuestions();
+}
+
+/* 播放中文語音 */
+function playAudio() {
+
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("audioStatus").textContent =
+      "目前瀏覽器不支援語音朗讀，請改用支援中文語音的瀏覽器。";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const data = getCurrentData();
+
+  utterance = new SpeechSynthesisUtterance(data.text);
+
+  utterance.lang = "zh-TW";
+
+  const rate = Number(document.getElementById("rate").value);
+  utterance.rate = rate;
+
+  const voices = window.speechSynthesis.getVoices();
+
+  const chineseVoice =
+    voices.find(voice => voice.lang === "zh-TW") ||
+    voices.find(voice => voice.lang === "zh-HK") ||
+    voices.find(voice => voice.lang.startsWith("zh"));
+
+  if (chineseVoice) {
+    utterance.voice = chineseVoice;
+  }
+
+  utterance.onstart = function() {
+    document.getElementById("audioStatus").textContent =
+      "🔊 正在播放聽力內容……";
+  };
+
+  utterance.onend = function() {
+    document.getElementById("audioStatus").textContent =
+      "✅ 播放完成！可以再次播放或開始回答問題。";
+  };
+
+  utterance.onerror = function() {
+    document.getElementById("audioStatus").textContent =
+      "語音播放發生問題，請檢查瀏覽器的語音設定後再試一次。";
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+/* 停止語音 */
+function stopAudio() {
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  document.getElementById("audioStatus").textContent =
+    "播放已停止。";
+}
+
+/* 顯示聽力文字 */
+function showTranscript() {
+
+  document.getElementById("transcript").className =
+    "transcript visible";
+
+  document.getElementById("transcript").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+/* 建立題目 */
+function renderQuestions() {
+
+  const container = document.getElementById("questions");
+  container.replaceChildren();
+
+  const data = getCurrentData();
+
+  data.questions.forEach((question, index) => {
+
+    const card = document.createElement("div");
+    card.className = "question-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      "第 " + (index + 1) + " 題：" + question.question;
+
+    card.appendChild(heading);
+
+    question.options.forEach((option, optionIndex) => {
+
+      const label = document.createElement("label");
+      label.className = "choice";
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "question" + index;
+      radio.value = optionIndex;
+
+      const text = document.createElement("span");
+      text.textContent =
+        String.fromCharCode(65 + optionIndex) + ". " + option;
+
+      label.append(radio, text);
+      card.appendChild(label);
+
+    });
+
+    const feedback = document.createElement("div");
+    feedback.className = "feedback";
+    feedback.id = "feedback" + index;
+
+    card.appendChild(feedback);
+    container.appendChild(card);
+
+  });
+}
+
+/* 提交與批改答案 */
+function checkAnswers() {
+
+  if (submitted) {
+    return;
+  }
+
+  const data = getCurrentData();
+
+  let correctCount = 0;
+  let unanswered = false;
+
+  data.questions.forEach((question, index) => {
+
+    const selected = document.querySelector(
+      `input[name="question${index}"]:checked`
+    );
+
+    if (!selected) {
+      unanswered = true;
+    }
+
+  });
+
+  if (unanswered) {
+    alert("請先回答全部三道題目，再提交答案！");
+    return;
+  }
+
+  data.questions.forEach((question, index) => {
+
+    const selected = document.querySelector(
+      `input[name="question${index}"]:checked`
+    );
+
+    const chosen = Number(selected.value);
+    const isCorrect = chosen === question.answer;
+
+    if (isCorrect) {
+      correctCount++;
+    }
+
+    const card = selected.closest(".question-card");
+    const labels = card.querySelectorAll(".choice");
+
+    labels.forEach((label, optionIndex) => {
+
+      const input = label.querySelector("input");
+      input.disabled = true;
+
+      if (optionIndex === question.answer) {
+        label.classList.add("correct");
+      } else if (optionIndex === chosen && !isCorrect) {
+        label.classList.add("incorrect");
+      }
+
+    });
+
+    const feedback = document.getElementById("feedback" + index);
+
+    feedback.textContent =
+      (isCorrect ? "✅ 答對了！" : "❌ 答錯了。") +
+      " 正確答案：" +
+      question.options[question.answer] +
+      "。解析：" +
+      question.explanation;
+
+    feedback.classList.add("visible");
+
+  });
+
+  submitted = true;
+
+  document.getElementById("score").textContent =
+    correctCount + " / " + data.questions.length;
+
+  document.getElementById("checkButton").disabled = true;
+
+  const result = document.getElementById("result");
+
+  result.className = "result-box visible";
+
+  if (correctCount === 3) {
+    result.textContent =
+      "🎉 太棒了！全部答對！你的聽力理解能力很好！";
+  } else if (correctCount === 2) {
+    result.textContent =
+      "👏 做得不錯！可以再聽一次，看看哪些資訊需要加強。";
+  } else if (correctCount === 1) {
+    result.textContent =
+      "💪 繼續加油！可以重新聆聽內容，並查看每題解析。";
+  } else {
+    result.textContent =
+      "🎧 別灰心！再聽一次文章，注意人物、時間和重要資訊。";
+  }
+
+  result.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+/* 重新作答 */
+function resetQuiz() {
+  loadListening();
+}
+
+/* 切換難度 */
+document.getElementById("level").addEventListener(
+  "change",
+  loadListening
+);
+
+/* 離開頁面時停止播放 */
+window.addEventListener("pagehide", stopAudio);
+
+/* 載入初級聽力 */
+loadListening();
+
+</script>
+
+</body>
+</html>
