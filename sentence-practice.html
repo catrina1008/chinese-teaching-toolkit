@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語句子重組練習器</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", Arial, sans-serif;
+  background: #f8f5fc;
+  color: #443b55;
+}
+
+/* 專屬封面 */
+.hero {
+  background:
+    radial-gradient(circle at 85% 15%, #fff0f8, transparent 28%),
+    linear-gradient(125deg, #e8dcfa, #d9c8f2 55%, #f7e7f4);
+  padding: 45px 7%;
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 25px;
+}
+
+.hero-label {
+  display: inline-block;
+  background: #ffffffbd;
+  color: #805fa8;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  line-height: 1.4;
+  color: #4d3969;
+  margin: 0 0 14px;
+}
+
+.hero p {
+  color: #6d5a80;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.hero-tags span {
+  background: #ffffffc9;
+  color: #7655a5;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.hero-picture {
+  height: 230px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-card {
+  width: 175px;
+  height: 155px;
+  background: linear-gradient(145deg, #fff, #f8eafb);
+  border-radius: 25px;
+  box-shadow: 0 18px 35px #7655a52b;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transform: rotate(-5deg);
+}
+
+.main-card strong {
+  font-size: 25px;
+  color: #7655a5;
+}
+
+.main-card small {
+  color: #8f78a9;
+  margin-top: 8px;
+}
+
+.main-icon {
+  font-size: 55px;
+  margin-bottom: 5px;
+}
+
+.float-card {
+  position: absolute;
+  background: white;
+  padding: 13px 15px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px #7655a52b;
+  font-size: 23px;
+}
+
+.float-card small {
+  display: block;
+  font-size: 11px;
+  color: #8665b5;
+  margin-top: 4px;
+}
+
+.float-one {
+  left: 0;
+  top: 12px;
+}
+
+.float-two {
+  right: 0;
+  bottom: 12px;
+}
+
+/* 主要內容 */
+main {
+  width: 90%;
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #7655a5;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.panel {
+  background: white;
+  padding: 27px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 20px #6b538512;
+}
+
+h2 {
+  color: #7655a5;
+  margin-top: 0;
+}
+
+.description {
+  color: #81758e;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+label {
+  display: block;
+  margin: 16px 0 7px;
+  font-weight: bold;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ded2ed;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #fdfcff;
+  color: #443b55;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.word-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 90px;
+  padding: 16px;
+  background: #fcfaff;
+  border: 1px dashed #d8c9e9;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.word-tile {
+  border: 1px solid #d9c8ef;
+  background: #eee5fa;
+  color: #604583;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+.word-tile:hover {
+  background: #dfcff3;
+  transform: translateY(-2px);
+}
+
+.answer-area {
+  background: #f8f3fc;
+  border: 2px dashed #cbb7e5;
+  min-height: 95px;
+}
+
+.answer-area .word-tile {
+  background: #8968b6;
+  color: white;
+  border-color: #8968b6;
+}
+
+.answer-area .word-tile:hover {
+  background: #6e4d9c;
+}
+
+.empty-text {
+  color: #ad9fba;
+  font-size: 14px;
+  align-self: center;
+}
+
+button.action {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin-top: 17px;
+  background: #8968b6;
+  color: white;
+  font-size: 15px;
+}
+
+button.action:hover {
+  background: #6e4d9c;
+}
+
+button.secondary {
+  background: #aaa0b7;
+  margin-left: 8px;
+}
+
+button.secondary:hover {
+  background: #877b96;
+}
+
+.status {
+  background: #f7f2ff;
+  color: #725294;
+  padding: 16px;
+  border-radius: 10px;
+  margin-top: 18px;
+  line-height: 1.8;
+  min-height: 55px;
+}
+
+.status.success {
+  background: #eaf7ed;
+  color: #267344;
+}
+
+.status.error {
+  background: #fff0ef;
+  color: #a34d45;
+}
+
+.score-card {
+  background: linear-gradient(120deg, #eee5fa, #f9eafa);
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+  color: #7655a5;
+  margin-bottom: 20px;
+}
+
+.score-card strong {
+  font-size: 30px;
+  display: block;
+  margin-top: 5px;
+}
+
+button:focus-visible, select:focus-visible {
+  outline: 3px solid #b69bdc;
+  outline-offset: 3px;
+}
+
+footer {
+  text-align: center;
+  color: #9488a1;
+  padding: 20px;
+  font-size: 13px;
+}
+
+@media(max-width: 650px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .hero-picture {
+    height: 190px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .word-tile {
+    padding: 10px 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 封面 -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <div>
+      <span class="hero-label">CHINESE SENTENCE PRACTICE</span>
+
+      <h1>華語句子<br>重組練習器</h1>
+
+      <p>
+        透過詞語排列練習中文句型，
+        幫助學生理解語序，
+        提升閱讀與造句能力。
+      </p>
+
+      <div class="hero-tags">
+        <span>🧩 句子重組</span>
+        <span>✏️ 語序練習</span>
+        <span>✅ 自動批改</span>
+      </div>
+    </div>
+
+    <div class="hero-picture">
+
+      <div class="float-card float-one">
+        📝
+        <small>Words</small>
+      </div>
+
+      <div class="main-card">
+        <div class="main-icon">🧩</div>
+        <strong>句子排列</strong>
+        <small>Sentence Practice</small>
+      </div>
+
+      <div class="float-card float-two">
+        ✅
+        <small>Check Answer</small>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<main>
+
+<a class="back" href="index.html">← 回到工具首頁</a>
+
+<section class="panel">
+
+  <h2>一、選擇練習難度</h2>
+
+  <p class="description">
+    選擇適合自己的程度，開始中文句子重組練習。
+  </p>
+
+  <label for="difficulty">學習者程度</label>
+
+  <select id="difficulty">
+    <option value="初級">初級</option>
+    <option value="中級">中級</option>
+    <option value="高級">高級</option>
+  </select>
+
+</section>
+
+<section class="panel">
+
+  <h2>二、開始句子重組</h2>
+
+  <div class="score-card">
+    目前答對題數
+    <strong id="score">0</strong>
+  </div>
+
+  <p id="questionTitle" class="description">
+    第 1 題｜日常生活
+  </p>
+
+  <p>
+    請點擊下方的詞語卡片，按照正確順序排列句子。
+  </p>
+
+  <h3>打亂的詞語</h3>
+
+  <div id="wordBank" class="word-area">
+    <span class="empty-text">準備題目中……</span>
+  </div>
+
+  <h3>你的答案（點擊已選詞語可以放回去）</h3>
+
+  <div id="answerArea" class="word-area answer-area">
+    <span class="empty-text">請點擊上方詞語開始排列。</span>
+  </div>
+
+  <button type="button" class="action" onclick="checkAnswer()">
+    ✅ 檢查答案
+  </button>
+
+  <button type="button" class="action secondary" onclick="showAnswer()">
+    查看正確答案
+  </button>
+
+  <button type="button" class="action secondary" onclick="resetQuestion()">
+    重新排列
+  </button>
+
+  <button type="button" class="action secondary" onclick="nextQuestion()">
+    下一題 →
+  </button>
+
+  <div id="status" class="status" aria-live="polite">
+    請將詞語排列成正確句子。
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <h2>三、練習小提醒</h2>
+
+  <p class="description">
+    ① 先找出句子的主詞。<br>
+    ② 再思考動作或事情發生的順序。<br>
+    ③ 注意時間詞和地點詞的位置。<br>
+    ④ 最後檢查整個句子是否自然、完整。<br>
+    ⑤ 遇到不會的題目，可以查看正確答案。
+  </p>
+
+</section>
+
+</main>
+
+<footer>
+  Chinese Teaching Toolkit ｜ 華語教學輔助工具
+</footer>
+
+<script>
+
+/* 題目資料 */
+const questionBank = [
+
+  // 初級
+  {
+    level: "初級",
+    category: "日常生活",
+    parts: ["我", "每天", "早上", "喝", "牛奶", "。"]
+  },
+  {
+    level: "初級",
+    category: "休閒活動",
+    parts: ["妹妹", "喜歡", "吃", "水果", "。"]
+  },
+  {
+    level: "初級",
+    category: "校園生活",
+    parts: ["我們", "今天", "在", "教室", "上課", "。"]
+  },
+
+  // 中級
+  {
+    level: "中級",
+    category: "因果關係",
+    parts: ["因為", "今天", "下雨", "，", "所以", "我", "沒有", "出門", "。"]
+  },
+  {
+    level: "中級",
+    category: "生活習慣",
+    parts: ["我", "寫完", "作業", "以後", "，", "才", "去", "看", "電視", "。"]
+  },
+  {
+    level: "中級",
+    category: "轉折句型",
+    parts: ["雖然", "他", "很忙", "，", "但是", "還是", "幫助", "我", "。"]
+  },
+
+  // 高級
+  {
+    level: "高級",
+    category: "條件句型",
+    parts: ["只要", "每天", "練習", "，", "就", "能", "慢慢", "進步", "。"]
+  },
+  {
+    level: "高級",
+    category: "目的表達",
+    parts: ["為了", "準備", "考試", "，", "她", "每天", "安排", "時間", "複習", "。"]
+  },
+  {
+    level: "高級",
+    category: "校園學習",
+    parts: ["老師", "提醒", "我們", "，", "完成", "報告", "以前", "要", "先", "確認", "資料", "。"]
+  }
+
+];
+
+let currentQuestion = null;
+let originalTiles = [];
+let shuffledTiles = [];
+let answerTiles = [];
+let score = 0;
+let answeredCorrectly = false;
+let lastQuestion = null;
+
+/* 隨機排列 */
+function shuffleArray(array) {
+
+  const result = [...array];
+
+  for (let i = result.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
+}
+
+/* 顯示題目 */
+function loadQuestion() {
+
+  const level = document.getElementById("difficulty").value;
+
+  const candidates = questionBank.filter(
+    question => question.level === level
+  );
+
+  let available = candidates.filter(
+    question => question !== lastQuestion
+  );
+
+  if (available.length === 0) {
+    available = candidates;
+  }
+
+  currentQuestion =
+    available[Math.floor(Math.random() * available.length)];
+
+  lastQuestion = currentQuestion;
+
+  originalTiles = currentQuestion.parts.map((word, index) => ({
+    id: index,
+    text: word
+  }));
+
+  shuffledTiles = shuffleArray(originalTiles);
+
+  if (
+    shuffledTiles.length > 1 &&
+    shuffledTiles.every((tile, index) =>
+      tile.id === originalTiles[index].id
+    )
+  ) {
+    [shuffledTiles[0], shuffledTiles[1]] =
+      [shuffledTiles[1], shuffledTiles[0]];
+  }
+
+  answerTiles = [];
+  answeredCorrectly = false;
+
+  document.getElementById("status").textContent =
+    "請將詞語排列成正確句子。";
+
+  document.getElementById("status").className = "status";
+
+  document.getElementById("questionTitle").textContent =
+    "練習題｜" + currentQuestion.level + "｜" +
+    currentQuestion.category;
+
+  renderTiles();
+}
+
+/* 顯示詞語卡片 */
+function renderTiles() {
+
+  const bank = document.getElementById("wordBank");
+  const answer = document.getElementById("answerArea");
+
+  bank.replaceChildren();
+  answer.replaceChildren();
+
+  const availableTiles = shuffledTiles.filter(
+    tile => !answerTiles.some(item => item.id === tile.id)
+  );
+
+  if (availableTiles.length === 0) {
+    const message = document.createElement("span");
+    message.className = "empty-text";
+    message.textContent = "所有詞語都已選取。";
+    bank.appendChild(message);
+  } else {
+
+    availableTiles.forEach(tile => {
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "word-tile";
+      button.textContent = tile.text;
+
+      button.addEventListener("click", () => {
+        if (!answeredCorrectly) {
+          answerTiles.push(tile);
+          renderTiles();
+        }
+      });
+
+      bank.appendChild(button);
+    });
+  }
+
+  if (answerTiles.length === 0) {
+
+    const message = document.createElement("span");
+    message.className = "empty-text";
+    message.textContent = "請點擊上方詞語開始排列。";
+    answer.appendChild(message);
+
+  } else {
+
+    answerTiles.forEach(tile => {
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "word-tile";
+      button.textContent = tile.text;
+      button.title = "點擊放回詞語區";
+
+      button.addEventListener("click", () => {
+
+        if (!answeredCorrectly) {
+
+          answerTiles = answerTiles.filter(
+            item => item.id !== tile.id
+          );
+
+          renderTiles();
+        }
+      });
+
+      answer.appendChild(button);
+    });
+  }
+}
+
+/* 檢查答案 */
+function checkAnswer() {
+
+  if (answeredCorrectly) {
+    setStatus("這一題已經完成！請按下一題繼續。", "success");
+    return;
+  }
+
+  if (answerTiles.length === 0) {
+    setStatus("請先點選詞語，開始排列句子。", "error");
+    return;
+  }
+
+  if (answerTiles.length !== originalTiles.length) {
+    setStatus("還有詞語沒有放進答案區，請繼續排列。", "error");
+    return;
+  }
+
+  const userAnswer = answerTiles.map(
+    tile => tile.text
+  ).join("");
+
+  const correctAnswer = currentQuestion.parts.join("");
+
+  if (userAnswer === correctAnswer) {
+
+    answeredCorrectly = true;
+    score++;
+
+    document.getElementById("score").textContent = score;
+
+    setStatus(
+      "🎉 答對了！句子排列正確，做得很好！",
+      "success"
+    );
+
+  } else {
+
+    setStatus(
+      "再試一次！請檢查詞語順序，尤其注意主詞、動詞和時間詞的位置。",
+      "error"
+    );
+  }
+}
+
+/* 顯示正確答案 */
+function showAnswer() {
+
+  answerTiles = [...originalTiles];
+
+  answeredCorrectly = true;
+
+  renderTiles();
+
+  setStatus(
+    "正確答案：" + currentQuestion.parts.join("") +
+    " 請仔細觀察中文句子的語序。",
+    "success"
+  );
+}
+
+/* 重新排列 */
+function resetQuestion() {
+
+  answerTiles = [];
+  answeredCorrectly = false;
+
+  shuffledTiles = shuffleArray(originalTiles);
+
+  document.getElementById("status").textContent =
+    "已重新排列，請再試一次。";
+
+  document.getElementById("status").className = "status";
+
+  renderTiles();
+}
+
+/* 下一題 */
+function nextQuestion() {
+  loadQuestion();
+}
+
+/* 顯示訊息 */
+function setStatus(message, type) {
+
+  const status = document.getElementById("status");
+
+  status.textContent = message;
+  status.className = "status " + type;
+}
+
+/* 切換程度 */
+document.getElementById("difficulty").addEventListener(
+  "change",
+  function() {
+    loadQuestion();
+  }
+);
+
+/* 開啟時自動載入第一題 */
+loadQuestion();
+
+</script>
+
+</body>
+</html>
