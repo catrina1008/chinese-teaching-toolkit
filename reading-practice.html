@@ -1,0 +1,791 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語閱讀理解練習器</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", Arial, sans-serif;
+  background: #f8f5fc;
+  color: #443b55;
+}
+
+/* 專屬封面 */
+.hero {
+  background:
+    radial-gradient(circle at 85% 15%, #fff0f8, transparent 28%),
+    linear-gradient(125deg, #e8dcfa, #d9c8f2 55%, #f7e7f4);
+  padding: 45px 7%;
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 25px;
+}
+
+.hero-label {
+  display: inline-block;
+  background: #ffffffbd;
+  color: #805fa8;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  line-height: 1.4;
+  color: #4d3969;
+  margin: 0 0 14px;
+}
+
+.hero p {
+  color: #6d5a80;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.hero-tags span {
+  background: #ffffffc9;
+  color: #7655a5;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.hero-picture {
+  height: 230px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-card {
+  width: 175px;
+  height: 155px;
+  background: linear-gradient(145deg, #fff, #f8eafb);
+  border-radius: 25px;
+  box-shadow: 0 18px 35px #7655a52b;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transform: rotate(-5deg);
+}
+
+.main-icon {
+  font-size: 55px;
+  margin-bottom: 8px;
+}
+
+.main-card strong {
+  font-size: 22px;
+  color: #7655a5;
+}
+
+.main-card small {
+  color: #8f78a9;
+  margin-top: 6px;
+}
+
+.float-card {
+  position: absolute;
+  background: white;
+  padding: 13px 15px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px #7655a52b;
+  font-size: 23px;
+}
+
+.float-card small {
+  display: block;
+  font-size: 11px;
+  color: #8665b5;
+  margin-top: 4px;
+}
+
+.float-one {
+  left: 0;
+  top: 12px;
+}
+
+.float-two {
+  right: 0;
+  bottom: 12px;
+}
+
+/* 主要內容 */
+main {
+  width: 90%;
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #7655a5;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.panel {
+  background: white;
+  padding: 27px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 20px #6b538512;
+}
+
+h2 {
+  color: #7655a5;
+  margin-top: 0;
+}
+
+.description {
+  color: #81758e;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+label {
+  display: block;
+  margin: 16px 0 7px;
+  font-weight: bold;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ded2ed;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #fdfcff;
+  color: #443b55;
+}
+
+select:focus {
+  outline: 2px solid #c8afe8;
+}
+
+.article-box {
+  background: #fcfaff;
+  border: 1px solid #e5dbf2;
+  border-radius: 13px;
+  padding: 22px;
+  line-height: 2;
+  font-size: 16px;
+}
+
+.article-box h3 {
+  color: #7655a5;
+  margin-top: 0;
+}
+
+.question-card {
+  border: 1px solid #e8def2;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 17px;
+}
+
+.question-card h3 {
+  font-size: 16px;
+  color: #604583;
+  line-height: 1.7;
+  margin-top: 0;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px solid #eee6f5;
+  border-radius: 9px;
+  margin-top: 9px;
+  cursor: pointer;
+  line-height: 1.6;
+}
+
+.choice:hover {
+  background: #f8f3fc;
+}
+
+.choice input {
+  width: 17px;
+  height: 17px;
+  accent-color: #8968b6;
+  flex-shrink: 0;
+}
+
+.choice.correct {
+  background: #eaf7ed;
+  border-color: #9dd2a9;
+}
+
+.choice.incorrect {
+  background: #fff0ef;
+  border-color: #e9b6b1;
+}
+
+.feedback {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #f7f2ff;
+  line-height: 1.8;
+  font-size: 14px;
+  display: none;
+}
+
+.feedback.visible {
+  display: block;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin-top: 17px;
+  background: #8968b6;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #6e4d9c;
+  transform: translateY(-1px);
+}
+
+button.secondary {
+  background: #aaa0b7;
+  margin-left: 8px;
+}
+
+button.secondary:hover {
+  background: #877b96;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.score-box {
+  background: linear-gradient(120deg, #eee5fa, #f9eafa);
+  border-radius: 13px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #7655a5;
+}
+
+.score-box strong {
+  display: block;
+  font-size: 32px;
+  margin-top: 5px;
+}
+
+.result-box {
+  display: none;
+  background: #f7f2ff;
+  padding: 20px;
+  border-radius: 12px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+.result-box.visible {
+  display: block;
+}
+
+footer {
+  text-align: center;
+  color: #9488a1;
+  padding: 20px;
+  font-size: 13px;
+}
+
+@media(max-width: 650px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .hero-picture {
+    height: 190px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .article-box {
+    padding: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 封面 -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <div>
+      <span class="hero-label">CHINESE READING PRACTICE</span>
+
+      <h1>華語閱讀<br>理解練習器</h1>
+
+      <p>
+        閱讀不同程度的中文短文，
+        透過理解題目檢查閱讀成果，
+        一步一步提升中文閱讀能力。
+      </p>
+
+      <div class="hero-tags">
+        <span>📖 中文閱讀</span>
+        <span>📝 理解測驗</span>
+        <span>✅ 自動批改</span>
+      </div>
+    </div>
+
+    <div class="hero-picture">
+
+      <div class="float-card float-one">
+        📚
+        <small>Reading</small>
+      </div>
+
+      <div class="main-card">
+        <div class="main-icon">📖</div>
+        <strong>閱讀理解</strong>
+        <small>Let's Read!</small>
+      </div>
+
+      <div class="float-card float-two">
+        ✨
+        <small>Learning</small>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<main>
+
+<a class="back" href="index.html">← 回到工具首頁</a>
+
+<section class="panel">
+  <h2>一、選擇閱讀程度</h2>
+
+  <p class="description">
+    依照自己的中文程度選擇文章。
+    每個程度有一篇閱讀文章與三道理解題。
+  </p>
+
+  <label for="level">學習者程度</label>
+
+  <select id="level">
+    <option value="初級">初級</option>
+    <option value="中級">中級</option>
+    <option value="高級">高級</option>
+  </select>
+</section>
+
+<section class="panel">
+  <h2>二、閱讀文章</h2>
+
+  <div class="article-box">
+    <h3 id="articleTitle"></h3>
+    <p id="articleText"></p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>三、閱讀理解測驗</h2>
+
+  <div class="score-box">
+    本次答對題數
+    <strong id="score">0 / 3</strong>
+  </div>
+
+  <p class="description">
+    閱讀完文章後，選出每一題最適合的答案。
+  </p>
+
+  <div id="questions"></div>
+
+  <button type="button" id="checkButton" onclick="checkAnswers()">
+    ✅ 提交答案
+  </button>
+
+  <button type="button" class="secondary" onclick="resetQuiz()">
+    重新作答
+  </button>
+
+  <div id="result" class="result-box" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+  <h2>四、閱讀小提醒</h2>
+
+  <p class="description">
+    ① 先看文章標題，了解文章主題。<br>
+    ② 閱讀文章時，注意人物、時間和地點。<br>
+    ③ 找出文章中的重要資訊。<br>
+    ④ 作答前回到文章確認內容。<br>
+    ⑤ 完成後查看答案和解析。
+  </p>
+</section>
+
+</main>
+
+<footer>
+  Chinese Teaching Toolkit ｜ 華語教學輔助工具
+</footer>
+
+<script>
+
+/* 閱讀文章與題目資料 */
+const readingData = {
+
+  初級: {
+    title: "小美的週末",
+
+    article:
+      "小美是一名大學生。星期六早上，她八點起床，先吃早餐，然後去圖書館看書。中午，她和朋友一起去餐廳吃飯。下午，她們去公園散步，也拍了很多照片。星期日，小美在家整理房間，晚上準備下星期的考試。她覺得週末過得很開心。",
+
+    questions: [
+      {
+        question: "小美星期六早上去了哪裡？",
+        options: ["圖書館", "電影院", "超級市場"],
+        answer: 0,
+        explanation: "文章提到小美吃完早餐後去圖書館看書。"
+      },
+      {
+        question: "小美中午和誰一起吃飯？",
+        options: ["老師", "朋友", "家人"],
+        answer: 1,
+        explanation: "文章提到中午她和朋友一起去餐廳吃飯。"
+      },
+      {
+        question: "小美星期日晚上做什麼？",
+        options: ["去公園散步", "整理房間", "準備考試"],
+        answer: 2,
+        explanation: "文章最後提到她星期日晚上準備下星期的考試。"
+      }
+    ]
+  },
+
+  中級: {
+    title: "學習中文的方法",
+
+    article:
+      "阿明來台灣學中文已經一年了。剛開始學習時，他常常聽不懂老師說的話，也不太敢開口說中文。後來，他開始每天利用下課時間和同學練習對話，也會把不認識的生詞記錄在筆記本裡。週末的時候，他常常看中文影片，練習聽力。經過一段時間的努力，他發現自己不但能聽懂更多內容，也變得更有信心。阿明認為，學習語言最重要的是持續練習，不要害怕犯錯。",
+
+    questions: [
+      {
+        question: "阿明剛開始學中文時遇到什麼困難？",
+        options: [
+          "沒有時間上課",
+          "聽不懂老師說的話，也不敢開口",
+          "不喜歡認識新朋友"
+        ],
+        answer: 1,
+        explanation: "文章第二句說明，他剛開始常常聽不懂，也不太敢開口。"
+      },
+      {
+        question: "阿明如何練習聽力？",
+        options: [
+          "看中文影片",
+          "每天寫作文",
+          "只讀課本"
+        ],
+        answer: 0,
+        explanation: "文章提到他在週末看中文影片來練習聽力。"
+      },
+      {
+        question: "阿明認為學習語言最重要的是什麼？",
+        options: [
+          "每天背很多單字",
+          "只和老師說話",
+          "持續練習，不害怕犯錯"
+        ],
+        answer: 2,
+        explanation: "文章最後一句直接說明了阿明的學習想法。"
+      }
+    ]
+  },
+
+  高級: {
+    title: "科技與閱讀習慣",
+
+    article:
+      "隨著科技發展，人們閱讀資訊的方式也逐漸改變。過去，許多人習慣透過紙本書籍或報紙取得資訊；現在，手機、平板和電子書讓閱讀變得更加方便。雖然數位閱讀能快速搜尋資料，也方便隨時攜帶，但資訊量過大時，讀者容易受到通知或其他內容干擾，難以長時間集中注意力。因此，選擇適合自己的閱讀方式十分重要。有些人喜歡紙本書帶來的閱讀感受，有些人則偏好數位工具的便利性。無論使用哪一種方式，培養固定的閱讀習慣，並且主動判斷資訊是否可靠，才是提升閱讀能力的重要關鍵。",
+
+    questions: [
+      {
+        question: "根據文章，數位閱讀的優點是什麼？",
+        options: [
+          "完全不會受到干擾",
+          "方便搜尋資料，而且容易攜帶",
+          "所有資訊都一定正確"
+        ],
+        answer: 1,
+        explanation: "文章提到數位閱讀可以快速搜尋資料，也方便隨身攜帶。"
+      },
+      {
+        question: "數位資訊太多可能造成什麼問題？",
+        options: [
+          "讀者容易受到干擾，難以集中注意力",
+          "讀者不需要判斷資料",
+          "讀者無法使用紙本書"
+        ],
+        answer: 0,
+        explanation: "文章指出大量資訊和通知可能影響讀者的專注力。"
+      },
+      {
+        question: "作者最想強調的觀念是什麼？",
+        options: [
+          "每個人都應該只使用電子書",
+          "紙本閱讀一定比數位閱讀好",
+          "培養閱讀習慣並判斷資訊是否可靠"
+        ],
+        answer: 2,
+        explanation: "文章最後強調閱讀習慣和資訊判斷能力的重要性。"
+      }
+    ]
+  }
+
+};
+
+let submitted = false;
+let currentLevel = "初級";
+
+/* 顯示文章與題目 */
+function loadReading() {
+
+  currentLevel = document.getElementById("level").value;
+
+  const data = readingData[currentLevel];
+
+  document.getElementById("articleTitle").textContent = data.title;
+  document.getElementById("articleText").textContent = data.article;
+
+  document.getElementById("score").textContent = "0 / 3";
+
+  document.getElementById("result").className = "result-box";
+  document.getElementById("result").textContent = "";
+
+  submitted = false;
+
+  document.getElementById("checkButton").disabled = false;
+
+  renderQuestions();
+}
+
+/* 建立題目 */
+function renderQuestions() {
+
+  const container = document.getElementById("questions");
+  container.replaceChildren();
+
+  const data = readingData[currentLevel];
+
+  data.questions.forEach((question, index) => {
+
+    const card = document.createElement("div");
+    card.className = "question-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      "第 " + (index + 1) + " 題：" + question.question;
+
+    card.appendChild(heading);
+
+    question.options.forEach((option, optionIndex) => {
+
+      const label = document.createElement("label");
+      label.className = "choice";
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "question" + index;
+      radio.value = optionIndex;
+
+      const text = document.createElement("span");
+      text.textContent =
+        String.fromCharCode(65 + optionIndex) + ". " + option;
+
+      label.append(radio, text);
+      card.appendChild(label);
+
+    });
+
+    const feedback = document.createElement("div");
+    feedback.className = "feedback";
+    feedback.id = "feedback" + index;
+
+    card.appendChild(feedback);
+    container.appendChild(card);
+
+  });
+}
+
+/* 提交答案 */
+function checkAnswers() {
+
+  if (submitted) {
+    return;
+  }
+
+  const data = readingData[currentLevel];
+  let correctCount = 0;
+  let unanswered = false;
+
+  data.questions.forEach((question, index) => {
+
+    const selected = document.querySelector(
+      `input[name="question${index}"]:checked`
+    );
+
+    if (!selected) {
+      unanswered = true;
+    }
+
+  });
+
+  if (unanswered) {
+    alert("請先回答全部三道題目，再提交答案！");
+    return;
+  }
+
+  data.questions.forEach((question, index) => {
+
+    const selected = document.querySelector(
+      `input[name="question${index}"]:checked`
+    );
+
+    const chosen = Number(selected.value);
+    const isCorrect = chosen === question.answer;
+
+    if (isCorrect) {
+      correctCount++;
+    }
+
+    const card = selected.closest(".question-card");
+    const labels = card.querySelectorAll(".choice");
+
+    labels.forEach((label, optionIndex) => {
+
+      const input = label.querySelector("input");
+      input.disabled = true;
+
+      if (optionIndex === question.answer) {
+        label.classList.add("correct");
+      } else if (optionIndex === chosen && !isCorrect) {
+        label.classList.add("incorrect");
+      }
+
+    });
+
+    const feedback = document.getElementById("feedback" + index);
+
+    feedback.textContent =
+      (isCorrect ? "✅ 答對了！" : "❌ 答錯了。") +
+      " 正確答案：" +
+      question.options[question.answer] +
+      "。解析：" +
+      question.explanation;
+
+    feedback.classList.add("visible");
+
+  });
+
+  submitted = true;
+
+  document.getElementById("score").textContent =
+    correctCount + " / " + data.questions.length;
+
+  document.getElementById("checkButton").disabled = true;
+
+  const result = document.getElementById("result");
+
+  result.className = "result-box visible";
+
+  if (correctCount === 3) {
+    result.textContent =
+      "🎉 太棒了！全部答對！你的閱讀理解能力很好，繼續保持！";
+  } else if (correctCount === 2) {
+    result.textContent =
+      "👏 做得不錯！再仔細閱讀文章，看看哪裡還可以更進步。";
+  } else if (correctCount === 1) {
+    result.textContent =
+      "💪 繼續加油！可以重新閱讀文章，再試試看。";
+  } else {
+    result.textContent =
+      "📖 別灰心！閱讀文章後，再看看每題的解釋，就能學到更多。";
+  }
+
+  result.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+/* 重新作答 */
+function resetQuiz() {
+  loadReading();
+}
+
+/* 切換程度 */
+document.getElementById("level").addEventListener(
+  "change",
+  loadReading
+);
+
+/* 開啟頁面時載入初級文章 */
+loadReading();
+
+</script>
+
+</body>
+</html>
